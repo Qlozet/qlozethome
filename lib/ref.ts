@@ -11,6 +11,17 @@ function clean(raw: string | null): string | null {
   return PATTERN.test(code) ? code : null;
 }
 
+/**
+ * A cookie on .qlozet.app as well, so the shop (shop.qlozet.app) and the
+ * vendor app (vendor.qlozet.app) see the code when the person makes an
+ * account there. Same name and lifetime in both apps' lib/ref.ts.
+ */
+function setSharedCookie(code: string): void {
+  const host = window.location.hostname;
+  const domain = host === "qlozet.app" || host.endsWith(".qlozet.app") ? "; domain=.qlozet.app" : "";
+  document.cookie = `${KEY}=${encodeURIComponent(code)}; max-age=${DAYS * 86_400}; path=/; SameSite=Lax${domain}`;
+}
+
 /** Keep the code from this page's ?ref=, if it has one. Newest link wins. */
 export function captureRef(): void {
   if (typeof window === "undefined") return;
@@ -21,6 +32,7 @@ export function captureRef(): void {
   } catch {
     // storage blocked: currentRef still reads the address bar
   }
+  setSharedCookie(code);
 }
 
 /** The code to send with a waitlist form, or undefined. */
