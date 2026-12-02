@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Sora } from "next/font/google";
 import "./globals.css";
+import { RefCapture } from "@/components/common/RefCapture";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -28,6 +29,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="overflow-x-hidden scroll-smooth">
       <body className={`${inter.variable} ${sora.variable} antialiased font-ui bg-background text-foreground`}>
+        <RefCapture />
         {children}
       </body>
     </html>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { currentRef } from "@/lib/ref";
 
 const businessTypes = [
   "Fashion Labels",
@@ -45,7 +46,8 @@ export function WaitlistForm() {
           phoneNumber: formData.phone,
           businessType: formData.businessType,
           website,
-          form_ms: Date.now() - shownAt.current
+          form_ms: Date.now() - shownAt.current,
+          ref: currentRef()
         }),
       });
       

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { currentRef } from "@/lib/ref";
 
 export function CustomerWaitlistForm() {
   const [formData, setFormData] = useState({ name: "", email: "" });
@@ -28,6 +29,7 @@ export function CustomerWaitlistForm() {
           email: formData.email,
           website,
           form_ms: Date.now() - shownAt.current,
+          ref: currentRef(),
         }),
       });
       
