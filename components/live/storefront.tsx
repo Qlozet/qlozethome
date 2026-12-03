@@ -4,17 +4,13 @@
 // store page shoppers see (cover, logo, Follow, deals, collections, the
 // product grid), the console's Store profile that builds it, the store
 // address (shop.qlozet.app/s/<name>) with its link preview, and reviews.
+// The example store throughout is BantuBlue.
 
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import { Camera, Check, Copy, Menu, Search, Share2, Star } from "lucide-react";
 import type { ReactNode } from "react";
 import { ConsolePanel, PhoneFrame, useStepLoop } from "./kit";
-
-const LOOKS = [
-  "/image/bespoke-kaftan-brown-2.png", "/image/bespoke-agbada-orange.webp", "/image/bespoke-kaftan-milk-2.png",
-  "/image/bespoke-kaftan-blue-1.png", "/image/bespoke-agbada-lime.webp", "/image/bespoke-kaftan-milk-4.png",
-];
 
 function Tile({ src, className = "", children }: { src: string; className?: string; children?: ReactNode }) {
   return (
@@ -25,39 +21,69 @@ function Tile({ src, className = "", children }: { src: string; className?: stri
   );
 }
 
-const ACCENTS = ["#5a3825", "#1d4e89", "#2f6b4a", "#8a2c3b"];
+// The example store on this page: BantuBlue, a light blue brand with a dark
+// ink wordmark. Light store colours take dark text and a dark check.
+const BB = {
+  blue: "#95dae2",
+  ink: "#373125",
+  cover: "/image/bantublue-cover.jpg",
+  logo: "/image/bantublue-logo.png",
+  wordmark: "/image/bantublue-wordmark.png",
+};
+
+const BB_PRODUCTS = [
+  { src: "/image/blue-bespoke-1.png", name: "Fan sleeve wrap set", price: "₦85,000", kaftan: false },
+  { src: "/image/bespoke-kaftan-blue-1.png", name: "Teal kaftan", price: "₦50,000", kaftan: true },
+  { src: "/image/blue-bespoke-3.png", name: "Velvet wrap set", price: "₦92,000", kaftan: false },
+  { src: "/image/bespoke-kaftan-milk-4.png", name: "Milk kaftan", price: "₦47,000", kaftan: true },
+];
+
+// Store colours that suit the brand: its own sky blue, a deep indigo, sand
+// and the logo's ink. The console picks sky blue in the scene below.
+const ACCENTS = [
+  { c: BB.blue, light: true, name: "Sky blue" },
+  { c: "#1d3b5c", light: false, name: "Indigo" },
+  { c: "#e9dcc8", light: true, name: "Sand" },
+  { c: BB.ink, light: false, name: "Ink" },
+];
 
 // ─── Hero: the store page ────────────────────────────────────────────────
 
 export function StorefrontScene() {
   // 0 the top of the store · 1 scrolled to products · 2 searching
   const { ref, step } = useStepLoop([2600, 2400, 2800], 0);
+  const products = step === 2 ? BB_PRODUCTS.filter((p) => p.kaftan) : BB_PRODUCTS;
   return (
     <div ref={ref}>
-      <PhoneFrame label="A Qlozet store page: a cover photo, the store's logo and name, its rating, deals and collections, then its products with search and filters.">
+      <PhoneFrame label="A Qlozet store page for BantuBlue: a cover photo, the store's logo and name, its rating, deals and collections in the store's light blue, then its products with search and filters.">
         <motion.div animate={{ y: step === 0 ? 0 : -168 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="flex flex-col">
           <div className="relative h-[230px] w-full">
-            <Image src="/image/bespoke-kaftan-brown-5.png" alt="" fill className="object-cover object-top" sizes="290px" />
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#5a3825]/30 to-[#5a3825]" />
+            <Image src={BB.cover} alt="" fill className="object-cover object-[72%_center]" sizes="290px" />
+            <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, transparent 35%, ${BB.blue}d9 72%, ${BB.blue})` }} />
             <span className="absolute left-3 top-10 flex items-center gap-1.5 rounded-full bg-white/90 py-1 pl-1 pr-2">
-              <span className="h-5 w-5 rounded-full bg-[#5a3825]" /><Menu className="h-3 w-3" />
+              <span className="relative h-5 w-5 overflow-hidden rounded-full">
+                <Image src={BB.logo} alt="" fill sizes="20px" />
+              </span>
+              <Menu className="h-3 w-3" />
             </span>
-            <span className="absolute right-3 top-10 rounded-full bg-white px-2.5 py-1 font-display text-[8px] font-bold tracking-[0.12em] text-[#5a3825]">FOLLOW</span>
-            <span className="absolute bottom-10 left-0 right-0 text-center font-display text-2xl font-bold tracking-[0.12em] text-white">ADIRE STUDIO</span>
-            <span className="absolute bottom-4 left-0 right-0 text-center font-ui text-[10px] text-white/85">4.8 ★ 23 Reviews</span>
+            <span className="absolute right-3 top-10 rounded-full px-2.5 py-1 font-display text-[8px] font-bold tracking-[0.12em] text-white" style={{ background: BB.ink }}>FOLLOW</span>
+            <span className="absolute bottom-10 left-0 right-0 flex justify-center">
+              <Image src={BB.wordmark} alt="BantuBlue" width={150} height={24} className="h-6 w-auto" />
+            </span>
+            <span className="absolute bottom-4 left-0 right-0 text-center font-ui text-[10px]" style={{ color: BB.ink }}>4.8 ★ 23 Reviews</span>
           </div>
-          <div className="flex flex-col gap-2.5 bg-[#5a3825] px-3.5 pb-3 pt-1">
+          <div className="flex flex-col gap-2.5 px-3.5 pb-3 pt-1" style={{ background: BB.blue }}>
             <div className="flex flex-wrap gap-1">
               <span className="rounded-full bg-[#b42318] px-2 py-0.5 font-ui text-[9px] font-semibold text-white">2 Deals</span>
-              {["Shop all", "Kaftans", "Agbada", "Sets"].map((c) => (
-                <span key={c} className="rounded-full bg-white/15 px-2 py-0.5 font-ui text-[9px] text-white">{c}</span>
+              {["Shop all", "Sets", "Kaftans", "New in"].map((c) => (
+                <span key={c} className="rounded-full bg-white/50 px-2 py-0.5 font-ui text-[9px]" style={{ color: BB.ink }}>{c}</span>
               ))}
             </div>
           </div>
           <div className="flex flex-col gap-2 bg-white px-3.5 pt-3">
             <span className="font-display text-[13px] font-semibold">Products</span>
             <span className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 font-ui text-[9.5px] transition-colors ${step === 2 ? "border-brand-darker text-[#111]" : "border-black/10 text-[#3A3A3A]/55"}`}>
-              <Search className="h-3 w-3" />{step === 2 ? "agbada" : "Search Adire Studio..."}
+              <Search className="h-3 w-3" />{step === 2 ? "kaftan" : "Search BantuBlue..."}
             </span>
             <div className="flex gap-1">
               {["Sort by", "On sale", "Price", "In-stock"].map((f) => (
@@ -66,10 +92,11 @@ export function StorefrontScene() {
             </div>
             <div className="grid grid-cols-2 gap-1.5">
               <AnimatePresence initial={false}>
-                {(step === 2 ? [LOOKS[1], LOOKS[4]] : [LOOKS[0], LOOKS[1], LOOKS[3], LOOKS[2]]).map((src, i) => (
-                  <motion.span key={src} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-col gap-0.5">
-                    <Tile src={src} className="aspect-[3/4]" />
-                    <span className="font-ui text-[9px] font-semibold">{["₦50,000", "₦85,000", "₦47,000", "₦42,000"][i]}</span>
+                {products.map((p) => (
+                  <motion.span key={p.src} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-col gap-0.5">
+                    <Tile src={p.src} className="aspect-[3/4]" />
+                    <span className="font-ui text-[9px] font-semibold">{p.price}</span>
+                    <span className="font-ui text-[8.5px] text-[#3A3A3A]/60">{p.name}</span>
                   </motion.span>
                 ))}
               </AnimatePresence>
@@ -97,13 +124,15 @@ export function StoreProfileScene() {
             <AnimatePresence>
               {step >= 1 && (
                 <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0">
-                  <Image src="/image/bespoke-kaftan-brown-5.png" alt="" fill className="object-cover object-top" sizes="420px" />
-                  <span className="absolute inset-0 transition-colors duration-500" style={{ background: `linear-gradient(to bottom, transparent 30%, ${accent})` }} />
+                  <Image src={BB.cover} alt="" fill className="object-cover object-[72%_center]" sizes="420px" />
+                  <span className="absolute inset-0 transition-colors duration-500" style={{ background: `linear-gradient(to bottom, transparent 30%, ${accent.c})` }} />
                 </motion.span>
               )}
             </AnimatePresence>
             {step === 0 && <span className="absolute inset-0 flex items-center justify-center gap-1.5 font-ui text-[11px] text-[#3A3A3A]/60"><Camera className="h-3.5 w-3.5" /> Add cover photo</span>}
-            <span className="absolute bottom-2 left-3 flex h-11 w-11 items-center justify-center rounded-full border-2 border-white font-display text-[10px] font-bold text-white transition-colors duration-500" style={{ background: accent }}>AS</span>
+            <span className="absolute bottom-2 left-3 h-11 w-11 overflow-hidden rounded-full border-2 border-white">
+              <Image src={BB.logo} alt="BantuBlue logo" fill sizes="44px" />
+            </span>
             <span className="absolute bottom-2 right-3 rounded-full bg-white/90 px-2 py-0.5 font-ui text-[9px] font-semibold">View storefront</span>
           </div>
 
@@ -116,30 +145,31 @@ export function StoreProfileScene() {
 
           <div className="flex flex-col gap-1.5">
             <span className="font-display text-[11px] font-semibold">Storefront look</span>
-            <div className="flex gap-2">
-              {ACCENTS.map((c, i) => (
-                <span key={c} className={`flex h-7 w-7 items-center justify-center rounded-full transition-shadow ${c === accent ? "ring-2 ring-offset-2 ring-[#111]" : ""}`} style={{ background: c }}>
-                  {c === accent && <Check className="h-3.5 w-3.5 text-white" strokeWidth={3} />}
-                  <span className="sr-only">{i}</span>
+            <div className="flex items-center gap-2">
+              {ACCENTS.map((a) => (
+                <span key={a.c} title={a.name} className={`flex h-7 w-7 items-center justify-center rounded-full border border-black/10 transition-shadow ${a === accent ? "ring-2 ring-offset-2 ring-[#111]" : ""}`} style={{ background: a.c }}>
+                  {a === accent && <Check className="h-3.5 w-3.5" strokeWidth={3} style={{ color: a.light ? BB.ink : "#fff" }} />}
+                  <span className="sr-only">{a.name}</span>
                 </span>
               ))}
+              <span className="ml-1 font-ui text-[10px] text-[#3A3A3A]/60">{accent.name}</span>
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-2">
             <span className="flex flex-col gap-0.5 rounded-lg border border-black/10 px-2.5 py-1.5">
               <span className="font-ui text-[9px] text-[#3A3A3A]/55">Store name</span>
-              <span className="font-ui text-[11px] font-medium">Adire Studio</span>
+              <span className="font-ui text-[11px] font-medium">BantuBlue</span>
             </span>
             <span className="flex flex-col gap-0.5 rounded-lg border border-black/10 px-2.5 py-1.5">
               <span className="font-ui text-[9px] text-[#3A3A3A]/55">City, State</span>
-              <span className="font-ui text-[11px] font-medium">Yaba, Lagos</span>
+              <span className="font-ui text-[11px] font-medium">Lekki, Lagos</span>
             </span>
           </div>
           <span className="flex min-h-[54px] flex-col gap-0.5 rounded-lg border border-black/10 px-2.5 py-1.5">
             <span className="font-ui text-[9px] text-[#3A3A3A]/55">About the store</span>
             <span className="font-ui text-[11px] leading-relaxed">
-              {step === 3 ? "Hand-dyed adire kaftans and agbada, cut to your measurements in Yaba since 2016." : <span className="text-[#3A3A3A]/35">Tell shoppers what you make</span>}
+              {step === 3 ? "Indigo and sky blue sets and kaftans, cut to your measurements in Lekki." : <span className="text-[#3A3A3A]/35">Tell shoppers what you make</span>}
             </span>
           </span>
         </div>
@@ -153,7 +183,7 @@ export function StoreProfileScene() {
 export function StoreLinkScene() {
   // 0 typing · 1 checking · 2 available, saved · 3 shared, preview
   const { ref, step } = useStepLoop([1400, 1000, 1700, 3600], 3);
-  const slug = step === 0 ? "adire-stu" : "adire-studio";
+  const slug = step === 0 ? "bantu" : "bantublue";
   return (
     <div ref={ref} className="mx-auto flex w-full max-w-[460px] flex-col gap-4">
       <ConsolePanel title="Store address"
@@ -183,22 +213,24 @@ export function StoreLinkScene() {
             className="ml-auto w-[82%] overflow-hidden rounded-2xl rounded-tr-sm bg-[#dcf3d6] p-1.5 shadow-lg">
             <div className="overflow-hidden rounded-xl bg-white">
               <div className="relative h-24">
-                <Image src="/image/bespoke-kaftan-brown-5.png" alt="" fill className="object-cover object-top" sizes="380px" />
-                <span className="absolute inset-0 bg-gradient-to-b from-transparent to-[#5a3825]" />
-                <span className="absolute bottom-2 left-3 flex items-center gap-2 text-white">
-                  <span className="h-7 w-7 rounded-full border-2 border-white bg-[#5a3825]" />
+                <Image src={BB.cover} alt="" fill className="object-cover object-[72%_center]" sizes="380px" />
+                <span className="absolute inset-0" style={{ background: `linear-gradient(to bottom, transparent 20%, ${BB.blue})` }} />
+                <span className="absolute bottom-2 left-3 flex items-center gap-2" style={{ color: BB.ink }}>
+                  <span className="relative h-7 w-7 overflow-hidden rounded-full border-2 border-white">
+                    <Image src={BB.logo} alt="" fill sizes="28px" />
+                  </span>
                   <span className="flex flex-col">
-                    <span className="font-display text-xs font-semibold">Adire Studio</span>
-                    <span className="font-ui text-[9px] text-white/85">Shop on Qlozet · Yaba, Lagos · 24 items</span>
+                    <span className="font-display text-xs font-semibold">BantuBlue</span>
+                    <span className="font-ui text-[9px]">Shop on Qlozet · Lekki, Lagos · 24 items</span>
                   </span>
                 </span>
               </div>
               <div className="flex flex-col px-3 py-2">
-                <span className="font-ui text-[11px] font-semibold">Adire Studio on Qlozet</span>
+                <span className="font-ui text-[11px] font-semibold">BantuBlue on Qlozet</span>
                 <span className="font-ui text-[10px] text-[#3A3A3A]/55">shop.qlozet.app</span>
               </div>
             </div>
-            <span className="block px-2 pb-1 pt-1.5 font-ui text-[11px] text-[#1b1714]">New kaftans are in! shop.qlozet.app/s/adire-studio</span>
+            <span className="block px-2 pb-1 pt-1.5 font-ui text-[11px] text-[#1b1714]">New wrap sets are in! shop.qlozet.app/s/bantublue</span>
           </motion.div>
         )}
       </AnimatePresence>
@@ -236,8 +268,8 @@ export function ReviewsScene() {
             </span>
           </div>
           {[
-            { who: "Tolu A.", text: "The fit was spot on and it came two days early. The adire is even richer in person.", look: LOOKS[0] },
-            { who: "Verified buyer", text: "Beautiful agbada, well finished. Will order again for my brother's wedding.", look: LOOKS[1] },
+            { who: "Tolu A.", text: "The fit was spot on and it came two days early. The blue is even richer in person.", look: BB_PRODUCTS[0].src },
+            { who: "Verified buyer", text: "Beautiful kaftan, well finished. Will order again for my brother's wedding.", look: BB_PRODUCTS[1].src },
           ].map((r, i) => (
             <motion.div key={r.who} initial={false} animate={{ opacity: step >= 1 ? 1 : 0, y: step >= 1 ? 0 : 8 }} transition={{ delay: 0.3 + i * 0.2 }}
               className="flex gap-2.5 rounded-xl border border-black/10 p-2.5">
