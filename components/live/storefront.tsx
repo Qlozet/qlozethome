@@ -56,7 +56,7 @@ export function StorefrontScene() {
   return (
     <div ref={ref}>
       <PhoneFrame label="A Qlozet store page for BantuBlue: a cover photo, the store's logo and name, its rating, deals and collections in the store's light blue, then its products with search and filters.">
-        <motion.div animate={{ y: step === 0 ? 0 : -168 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="flex flex-col">
+        <motion.div animate={{ y: step === 0 ? 0 : -168 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="flex min-h-[780px] flex-col" style={{ background: BB.blue }}>
           <div className="relative h-[230px] w-full">
             <Image src={BB.cover} alt="" fill className="object-cover object-[72%_center]" sizes="290px" />
             <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, transparent 35%, ${BB.blue}d9 72%, ${BB.blue})` }} />
@@ -81,7 +81,7 @@ export function StorefrontScene() {
             </div>
           </div>
           {/* Like the shop: the whole store page takes the store colour. */}
-          <div className="flex flex-col gap-2 px-3.5 pb-4 pt-3" style={{ background: BB.blue, color: BB.ink }}>
+          <div className="flex flex-1 flex-col gap-2 px-3.5 pb-4 pt-3" style={{ background: BB.blue, color: BB.ink }}>
             <span className="font-display text-[13px] font-semibold">Products</span>
             <span className={`flex items-center gap-1.5 rounded-full border bg-white/40 px-2.5 py-1.5 font-ui text-[9.5px] transition-colors ${step === 2 ? "border-black/40 text-[#111]" : "border-black/10 text-[#373125]/60"}`}>
               <Search className="h-3 w-3" />{step === 2 ? "kaftan" : "Search BantuBlue..."}
