@@ -3,7 +3,8 @@
 // Live illustrations for "Fabrics", in the shop's own words: buying by the
 // piece or by the yard (stock counted in yards, 0.5 yd steps, minimum cut),
 // Use Fabric, the studio's fabric picker, and the "Fabric to your tailor"
-// delivery leg at checkout.
+// delivery leg at checkout. Fabrics come from Mojacloth, the example fabric
+// store; the tailors are AfraThread and House of Himba.
 
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
@@ -61,11 +62,11 @@ export function FabricProductScene() {
   const price = byYard ? yards * 5500 : pieces * 30000;
   return (
     <div ref={ref}>
-      <Card title="Ankara print · Oba Threads"
+      <Card title="Ankara wax print · Mojacloth"
         label="A fabric product page: buy it as full 6-yard pieces or by the yard, with the price worked out as you change the amount.">
         <div className="grid grid-cols-[0.75fr_1fr] gap-4">
           <div className="flex flex-col gap-2">
-            <Swatch src="/image/ankara.png" className="aspect-[3/4]" />
+            <Swatch src="/image/mojacloth-ankara.webp" className="aspect-[3/4]" />
             <span className="font-ui text-[9.5px] text-[#3A3A3A]/60">Colours in this print</span>
             <span className="flex gap-1">
               {["#c2410c", "#1e3a8a", "#ca8a04", "#14532d"].map((c) => <span key={c} className="h-4 w-4 rounded-full ring-1 ring-black/10" style={{ background: c }} />)}
@@ -126,8 +127,8 @@ export function UseFabricScene() {
           {step < 2 ? (
             <motion.div key="what" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, x: -20 }} className="flex flex-col gap-3">
               <span className="flex items-center gap-3">
-                <Swatch src="/image/ankara.png" className="h-12 w-12" />
-                <span className="flex flex-col"><span className="font-ui text-[10px] text-[#3A3A3A]/55">Selected fabric</span><span className="font-ui text-xs font-semibold">Ankara print</span></span>
+                <Swatch src="/image/mojacloth-ankara.webp" className="h-12 w-12" />
+                <span className="flex flex-col"><span className="font-ui text-[10px] text-[#3A3A3A]/55">Selected fabric</span><span className="font-ui text-xs font-semibold">Ankara wax print · Mojacloth</span></span>
               </span>
               <span className="font-ui text-xs">What would you like to use your fabric for?</span>
               {[["Bespoke", "Apply to one of your studio designs"], ["Custom Clothing", "Apply to a customizable outfit from your wishlist"]].map(([t, d], i) => (
@@ -141,19 +142,19 @@ export function UseFabricScene() {
             <motion.div key="pick" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} className="flex flex-col gap-3">
               <span className="font-ui text-xs">Select an item to customize with this fabric</span>
               <div className="grid grid-cols-3 gap-2">
-                {["/image/bespoke-kaftan-milk-2.png", "/image/bespoke-kaftan-blue-1.png", "/image/bespoke-kaftan-milk-4.png"].map((s, i) => (
+                {["/image/afrathread-teal-kaftan.webp", "/image/himba-set-chocolate.webp", "/image/afrathread-striped-kaftan.webp"].map((s, i) => (
                   <span key={s} className={`rounded-xl p-0.5 ring-2 ${i === 0 ? "ring-brand-darker" : "ring-transparent"}`}><Swatch src={s} className="aspect-[3/4]" /></span>
                 ))}
               </div>
             </motion.div>
           ) : (
             <motion.div key="applied" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-col gap-3">
-              <span className="font-ui text-xs font-semibold">Kaftan · Adire Studio</span>
+              <span className="font-ui text-xs font-semibold">Teal kaftan set · AfraThread</span>
               <div className="flex flex-col gap-2 rounded-xl bg-brand-light p-3">
                 <span className="font-display text-xs font-semibold">Applied fabric</span>
                 <span className="flex items-center gap-2.5">
-                  <Swatch src="/image/ankara.png" className="h-10 w-10" />
-                  <span className="flex flex-1 flex-col"><span className="font-ui text-xs font-medium">Ankara print</span><span className="font-ui text-[10px] text-[#3A3A3A]/60">Yards: 4</span></span>
+                  <Swatch src="/image/mojacloth-ankara.webp" className="h-10 w-10" />
+                  <span className="flex flex-1 flex-col"><span className="font-ui text-xs font-medium">Ankara wax print</span><span className="font-ui text-[10px] text-[#3A3A3A]/60">From Mojacloth · Yards: 4</span></span>
                   <Check className="h-4 w-4 text-[#2f7a4b]" strokeWidth={3} />
                 </span>
                 <span className="font-ui text-[10px] text-[#3A3A3A]/65">Your chosen fabric replaces this piece&apos;s own colourways.</span>
@@ -170,16 +171,16 @@ export function UseFabricScene() {
 // ─── The studio's fabric picker ──────────────────────────────────────────
 
 const LIBRARY = [
-  { src: "/image/ankara.png", name: "Ankara print", meta: "cotton · wax print · from Oba Threads", colour: "Orange" },
-  { src: "/image/fabric-swatch-1.jpg", name: "Cashmere wool", meta: "wool · plain · from Adire Studio", colour: "Brown" },
-  { src: "/image/Striped.jpeg", name: "Pinstripe", meta: "linen · stripe · from Kola Tailoring", colour: "Blue" },
-  { src: "/image/cotton.jpeg", name: "Cotton poplin", meta: "cotton · plain · from Ife Couture", colour: "White" },
+  { src: "/image/mojacloth-ankara.webp", name: "Ankara wax print", meta: "cotton · wax print · from Mojacloth", colour: "Orange" },
+  { src: "/image/mojacloth-velvet.webp", name: "Teal velvet", meta: "velvet · plain · from Mojacloth", colour: "Blue" },
+  { src: "/image/mojacloth-aso-oke.webp", name: "Striped aso-oke", meta: "cotton · woven stripe · from Mojacloth", colour: "Brown" },
+  { src: "/image/mojacloth-floral-print.webp", name: "Floral print", meta: "cotton · print · from Mojacloth", colour: "Teal" },
 ];
 
 export function StudioFabricScene() {
-  // 0 all · 1 typing "wool" · 2 filtered
+  // 0 all · 1 typing "velvet" · 2 filtered
   const { ref, step } = useStepLoop([1800, 1600, 3000], 2);
-  const q = "wool";
+  const q = "velvet";
   const [chars, setChars] = useState(step >= 1 ? q.length : 0);
   useEffect(() => {
     if (step === 0) return setChars(0);
@@ -188,7 +189,7 @@ export function StudioFabricScene() {
     const id = setInterval(() => setChars((c) => Math.min(c + 1, q.length)), 160);
     return () => clearInterval(id);
   }, [step]);
-  const list = step === 2 ? LIBRARY.filter((f) => f.meta.includes("wool")) : LIBRARY;
+  const list = step === 2 ? LIBRARY.filter((f) => f.meta.includes(q)) : LIBRARY;
   return (
     <div ref={ref}>
       <Card title="Studio · Fabric"
@@ -199,7 +200,7 @@ export function StudioFabricScene() {
             {chars ? <span>{q.slice(0, chars)}</span> : <span className="text-[#3A3A3A]/45">Search lace, silk, ankara, blue…</span>}
           </span>
           <span className="flex flex-wrap gap-1">
-            {["All", "Orange", "Brown", "Blue", "White"].map((c, i) => (
+            {["All", "Orange", "Blue", "Brown", "Teal"].map((c, i) => (
               <span key={c} className={`rounded-full px-2 py-0.5 font-ui text-[10px] ${i === 0 ? "bg-brand-darker text-white" : "bg-brand-light text-[#3A3A3A]/75"}`}>{c}</span>
             ))}
           </span>
@@ -239,7 +240,7 @@ export function FabricDeliveryScene() {
         label="At checkout, fabric bought from one vendor for a tailor gets its own delivery leg, Fabric to your tailor, with its own courier and arrival dates.">
         <div className="flex flex-col gap-3">
           <div className="flex flex-col gap-2 rounded-xl border border-black/10 p-3">
-            <span className="flex items-baseline justify-between"><span className="font-display text-xs font-semibold">Adire Studio</span><span className="font-ui text-[10px] text-[#3A3A3A]/55">1 item</span></span>
+            <span className="flex items-baseline justify-between"><span className="font-display text-xs font-semibold">AfraThread</span><span className="font-ui text-[10px] text-[#3A3A3A]/55">1 item</span></span>
             <span className="flex items-center gap-3">
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-light"><Truck className="h-4 w-4 text-brand-darker" /></span>
               <span className="flex flex-1 flex-col"><span className="font-ui text-xs font-medium">Swift Courier</span><span className="font-ui text-[10px] text-[#3A3A3A]/60">Delivery to you</span></span>
@@ -250,7 +251,7 @@ export function FabricDeliveryScene() {
             className="flex flex-col gap-2 rounded-xl border-2 border-brand-darker/70 bg-brand-light/50 p-3">
             <span className="flex flex-col">
               <span className="font-display text-xs font-semibold">Fabric to your tailor</span>
-              <span className="font-ui text-[10px] text-[#3A3A3A]/65">Ankara print (4yd) → Adire Studio</span>
+              <span className="font-ui text-[10px] text-[#3A3A3A]/65">Ankara wax print (4 yd) from Mojacloth → AfraThread</span>
             </span>
             <span className="flex items-center gap-3">
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white"><Truck className="h-4 w-4 text-brand-darker" /></span>
