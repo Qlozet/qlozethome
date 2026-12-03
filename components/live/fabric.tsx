@@ -2,13 +2,13 @@
 
 // Live illustrations for "Fabrics", in the shop's own words: buying by the
 // piece or by the yard (stock counted in yards, 0.5 yd steps, minimum cut),
-// Use Fabric, the studio's fabric picker, and the "Fabric to your tailor"
+// Use Fabric, reserving fabric for an event (aso ebi), the studio's fabric picker, and the "Fabric to your tailor"
 // delivery leg at checkout. Fabrics come from Mojacloth, the example fabric
 // store; the tailors are AfraThread and House of Himba.
 
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
-import { Minus, Plus, Search, Sparkles, Truck, Check } from "lucide-react";
+import { CalendarDays, Check, Copy, Minus, Plus, Search, Sparkles, Truck, Users } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { useStepLoop } from "./kit";
 
@@ -217,6 +217,84 @@ export function StudioFabricScene() {
           </div>
           <span className="flex items-center gap-1.5 font-ui text-[10.5px] text-[#3A3A3A]/65"><Sparkles className="h-3 w-3" /> Not sure? You can let the tailor choose.</span>
         </div>
+      </Card>
+    </div>
+  );
+}
+
+// ─── Reserve for an event (aso ebi) ──────────────────────────────────────
+// The shop's Reserve Fabric flow: the organiser holds yards for an event
+// and pays a 10% reservation fee, shares a link, and guests claim and pay
+// for their own yards. Unclaimed yards go back to stock after the deadline.
+
+const RESERVE_YARDS = 60;
+const RESERVE_PRICE = 7500;
+
+export function ReserveScene() {
+  // 0 organiser form · 1 reserved, link to share · 2 guests claiming · 3 nearly all claimed
+  const { ref, step } = useStepLoop([2600, 2200, 2200, 3000], 3);
+  const claimed = [0, 0, 24, 54][step];
+  const total = RESERVE_YARDS * RESERVE_PRICE;
+  return (
+    <div ref={ref}>
+      <Card title={step < 2 ? "Reserve Fabric" : "Adebayo Wedding"}
+        meta={step >= 2 ? <span className="font-ui text-[10px] text-[#3A3A3A]/60">Organizer · Funmi A.</span> : <span className="font-ui text-[10px] text-[#3A3A3A]/60">Lock fabric for your event guests</span>}
+        label="Reserving fabric for a wedding: the organiser holds 60 yards of striped aso-oke and pays a 10% fee, shares a link, and guests claim and pay for their own yards before the deadline.">
+        <div className="flex items-center gap-3 pb-3">
+          <Swatch src="/image/mojacloth-aso-oke.webp" className="h-12 w-12" />
+          <span className="flex flex-col">
+            <span className="font-ui text-xs font-semibold">Striped aso-oke</span>
+            <span className="font-ui text-[10px] text-[#3A3A3A]/60">Mojacloth · {ngn(RESERVE_PRICE)}/yd</span>
+          </span>
+        </div>
+        <AnimatePresence mode="wait">
+          {step === 0 ? (
+            <motion.div key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, x: -16 }} className="flex flex-col gap-2.5">
+              <span className="flex flex-col gap-0.5 rounded-xl border border-black/10 px-3 py-2">
+                <span className="font-ui text-[9.5px] text-[#3A3A3A]/55">Event Name</span>
+                <span className="font-ui text-xs font-medium">Adebayo Wedding</span>
+              </span>
+              <Stepper label="Yards to Reserve" sub="Enough for 10 guests at 6 yd" value={`${RESERVE_YARDS} yd`} minus="Fewer yards" plus="More yards" />
+              <span className="flex items-center justify-between rounded-xl border border-black/10 px-3 py-2">
+                <span className="flex items-center gap-1.5 font-ui text-[10.5px] text-[#3A3A3A]/70"><CalendarDays className="h-3.5 w-3.5" /> Reservation Deadline</span>
+                <span className="font-ui text-xs font-medium">14 Feb</span>
+              </span>
+              <div className="flex flex-col gap-1 rounded-xl bg-brand-light/70 px-3 py-2.5 font-ui text-[11px]">
+                <span className="flex justify-between"><span className="text-[#3A3A3A]/65">Total fabric value</span><span className="tabular-nums">{ngn(total)}</span></span>
+                <span className="flex justify-between"><span className="text-[#3A3A3A]/65">Reservation fee (10%)</span><span className="tabular-nums">{ngn(total * 0.1)}</span></span>
+                <span className="flex justify-between border-t border-black/5 pt-1 font-semibold"><span>You pay now</span><span className="tabular-nums">{ngn(total * 0.1)}</span></span>
+              </div>
+              <span className="font-ui text-[9.5px] leading-snug text-[#3A3A3A]/55">Guests pay the fabric price when they claim. Unclaimed yards return to stock after the deadline.</span>
+            </motion.div>
+          ) : step === 1 ? (
+            <motion.div key="link" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} className="flex flex-col items-center gap-3 py-2 text-center">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#ecf7ef]"><Check className="h-5 w-5 text-[#1f5c36]" strokeWidth={3} /></span>
+              <span className="font-display text-base font-semibold">Reserved!</span>
+              <span className="max-w-[300px] font-ui text-[11px] text-[#3A3A3A]/65">Share the link with your guests. They choose their yards and pay directly.</span>
+              <span className="flex w-full items-center gap-2 rounded-xl border border-black/10 px-3 py-2.5 font-ui text-[11px]">
+                <Users className="h-3.5 w-3.5 shrink-0 text-brand-darker" />
+                <span className="truncate text-[#3A3A3A]/70">shop.qlozet.app/reserve/a81f2c</span>
+                <span className="ml-auto flex shrink-0 items-center gap-1 font-semibold text-brand-darker"><Copy className="h-3 w-3" /> Copy</span>
+              </span>
+            </motion.div>
+          ) : (
+            <motion.div key="guests" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} className="flex flex-col gap-2.5">
+              <span className="flex items-baseline justify-between font-ui text-[11px]">
+                <span><b className="tabular-nums">{claimed}</b> of {RESERVE_YARDS} yards claimed</span>
+                <span className="text-[#3A3A3A]/55">{step === 3 ? "1 day left" : "6 days left"}</span>
+              </span>
+              <span className="h-2 overflow-hidden rounded-full bg-black/5">
+                <motion.span className="block h-full rounded-full bg-[#2f7a4b]" initial={false} animate={{ width: `${(claimed / RESERVE_YARDS) * 100}%` }} transition={{ duration: 0.8 }} />
+              </span>
+              <div className="flex flex-col gap-1.5 rounded-xl border border-black/10 p-3">
+                <span className="font-ui text-[10.5px] font-semibold">Claim your yards</span>
+                <Stepper label="Yards" sub={`${ngn(RESERVE_PRICE)}/yd`} value="6 yd" minus="Fewer yards" plus="More yards" />
+                <span className="flex items-center gap-2 font-ui text-[10.5px] text-[#3A3A3A]/70"><Truck className="h-3.5 w-3.5 text-brand-darker" /> Delivered to me · courier quote at checkout</span>
+                <span className="mt-1 rounded-full bg-brand-button py-2.5 text-center font-display text-[9.5px] font-bold uppercase tracking-[0.15em] text-white">Pay {ngn(6 * RESERVE_PRICE)} + delivery</span>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </Card>
     </div>
   );

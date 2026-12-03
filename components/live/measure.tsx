@@ -381,7 +381,7 @@ export function OrderCheck() {
       <div className="flex flex-col gap-5 p-6">
         <div className="flex items-center gap-4">
           <div className="relative h-16 w-14 shrink-0 overflow-hidden rounded-xl bg-brand-light">
-            <Image src="/image/bespoke-kaftan-brown-1.png" alt="" fill className="object-cover" sizes="56px" />
+            <Image src="/image/afrathread-teal-kaftan.webp" alt="" fill className="object-cover object-top" sizes="56px" />
           </div>
           <div className="flex flex-1 flex-col">
             <span className="font-display text-sm font-semibold">Kaftan</span>

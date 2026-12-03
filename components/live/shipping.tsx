@@ -49,7 +49,7 @@ export function OrderDrawerScene() {
         <div className="relative flex flex-col gap-3">
           <div className="flex items-center gap-3">
             <span className="relative h-14 w-11 shrink-0 overflow-hidden rounded-lg bg-[#d8cdbf]">
-              <Image src="/image/bespoke-kaftan-brown-2.png" alt="" fill className="object-cover" sizes="44px" />
+              <Image src="/image/afrathread-teal-kaftan.webp" alt="" fill className="object-cover object-top" sizes="44px" />
             </span>
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="font-ui text-xs font-semibold">Kaftan · Size L</span>
@@ -136,7 +136,7 @@ export function CourierQuotesScene() {
           <span className="font-display text-sm font-semibold">Checkout</span>
           <span className="font-display text-[11px] font-semibold">Shipping</span>
           <span className="flex items-baseline justify-between">
-            <span className="font-display text-[11px] font-semibold">Adire Studio</span>
+            <span className="font-display text-[11px] font-semibold">AfraThread</span>
             <span className="font-ui text-[9px] text-[#3A3A3A]/55">from Yaba, Lagos</span>
           </span>
           {step === 0 ? (

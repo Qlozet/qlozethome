@@ -18,6 +18,16 @@
       "Switch back to the vendor's fabric any time"
     ]
   },
+  "reserve": {
+    "badge": "Aso ebi",
+    "title": "Reserve the fabric for the whole party",
+    "description": "Planning a wedding where everyone wears the same fabric? Hold the yards in one go and share a link. Each guest claims their own yards and pays for them, and anything left after your deadline goes back to the store.",
+    "points": [
+      "A 10% fee holds the fabric until your deadline",
+      "Guests claim and pay for their own yards",
+      "Delivered to each guest by courier"
+    ]
+  },
   "studio": {
     "badge": "In the studio",
     "title": "Every vendor's fabric, in one place",

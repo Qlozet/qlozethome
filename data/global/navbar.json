@@ -25,13 +25,18 @@
             },
             {
               "title": "Design your outfit",
-              "description": "Grow your business online",
+              "description": "Design it, see it, then get quotes from tailors",
               "href": "/designyouroutfit"
             },
             {
               "title": "Explore unique vendors & catalogues",
               "description": "Discover quality makers, limited drops, and custom pieces",
               "href": "/explore"
+            },
+            {
+              "title": "AI stylist",
+              "description": "Ask for an outfit, get real pieces that suit you",
+              "href": "/explore#ask"
             },
             {
               "title": "Custom & Ready-to-Wear",

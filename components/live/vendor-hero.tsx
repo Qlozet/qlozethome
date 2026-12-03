@@ -92,7 +92,7 @@ export function VendorJourneyHero({ copy, cta, secondary }: {
           <div className="overflow-hidden rounded-[2rem] bg-white text-[#111111] shadow-[0_50px_100px_-40px_rgba(0,0,0,0.7)]">
             <div className="flex items-center gap-3 border-b border-black/5 px-6 py-4">
               <span className="relative h-12 w-10 shrink-0 overflow-hidden rounded-lg bg-[#d8cdbf]">
-                <Image src="/image/bespoke-kaftan-brown-2.png" alt="" fill className="object-cover" sizes="40px" />
+                <Image src="/image/afrathread-teal-kaftan.webp" alt="" fill className="object-cover object-top" sizes="40px" />
               </span>
               <span className="flex flex-1 flex-col">
                 <span className="font-display text-sm font-semibold">Kaftan · Size L</span>

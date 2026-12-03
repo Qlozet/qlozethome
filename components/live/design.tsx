@@ -200,9 +200,9 @@ export function RefineScene() {
 // ─── Send it to tailors ──────────────────────────────────────────────────
 
 const TAILORS = [
-  { name: "Adire Studio", city: "Lagos", reasons: ["Verified by Qlozet", "4.8 ★ from 23 reviews"] },
-  { name: "Kola Tailoring", city: "Abuja", reasons: ["Makes kaftans", "31 orders delivered"] },
-  { name: "Ife Couture", city: "Ibadan", reasons: ["Supplies your fabric, no transfer cost"] },
+  { name: "AfraThread", city: "Lagos", reasons: ["Verified by Qlozet", "4.8 ★ from 23 reviews"] },
+  { name: "House of Himba", city: "Abuja", reasons: ["Takes bespoke work", "31 orders delivered"] },
+  { name: "BantuBlue", city: "Lekki, Lagos", reasons: ["Supplies your fabric, no transfer cost"] },
 ];
 
 export function RequestQuotesScene() {
@@ -264,8 +264,8 @@ export function RequestQuotesScene() {
 // ─── Pick a quote, pay the deposit ───────────────────────────────────────
 
 const QUOTES = [
-  { name: "Adire Studio", total: 90000, fabric: 20000, days: 14 },
-  { name: "Kola Tailoring", total: 84000, fabric: 18000, days: 18 },
+  { name: "AfraThread", total: 90000, fabric: 20000, days: 14 },
+  { name: "House of Himba", total: 84000, fabric: 18000, days: 18 },
 ];
 
 export function QuotesScene() {
@@ -312,7 +312,7 @@ export function QuotesScene() {
                 initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                 <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#2f7a4b] text-white"><Check className="h-6 w-6" strokeWidth={3} /></span>
                 <span className="font-display text-lg font-semibold">Order confirmed</span>
-                <span className="max-w-[260px] font-ui text-xs text-[#3A3A3A]/70">Adire Studio is making your kaftan.</span>
+                <span className="max-w-[260px] font-ui text-xs text-[#3A3A3A]/70">AfraThread is making your kaftan.</span>
               </motion.div>
             )}
           </AnimatePresence>
@@ -346,7 +346,7 @@ export function FinishedScene() {
             {step === 2 ? (
               <motion.div key="paid" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                 className="flex items-center gap-2 rounded-xl bg-[#ecf7ef] px-4 py-3 font-ui text-xs text-[#1f5c36]">
-                <Check className="h-4 w-4" strokeWidth={3} /> Balance paid. Adire Studio is shipping your kaftan.
+                <Check className="h-4 w-4" strokeWidth={3} /> Balance paid. AfraThread is shipping your kaftan.
               </motion.div>
             ) : (
               <motion.div key="buttons" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="grid grid-cols-[1.4fr_1fr] gap-2">

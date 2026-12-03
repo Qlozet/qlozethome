@@ -28,6 +28,16 @@
       "From your studio designs too"
     ]
   },
+  "ask": {
+    "badge": "AI stylist",
+    "title": "A stylist that knows your body",
+    "description": "Tell it the occasion, the weather or your budget. It answers with real pieces from Qlozet stores that suit your shape and your measurements, and says why it picked them.",
+    "points": [
+      "Real pieces you can buy, not just advice",
+      "Uses your measurements, body type and wishlist",
+      "Pick up where you left off in past conversations"
+    ]
+  },
   "store": {
     "badge": "Stores",
     "title": "Every designer has a storefront",

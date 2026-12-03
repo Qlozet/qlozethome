@@ -189,7 +189,12 @@ export function AskCustomer() {
 
 // ─── Pre-ship Approval ───────────────────────────────────────────────────
 
-const PHOTOS = ["/image/bespoke-kaftan-brown-2.png", "/image/bespoke-kaftan-brown-3.png", "/image/bespoke-kaftan-brown-2.png"];
+// The finished piece: a full shot, then the collar and the hem up close.
+const PHOTOS = [
+  { src: "/image/afrathread-teal-kaftan.webp", zoom: 1, at: "50% 0%" },
+  { src: "/image/afrathread-teal-kaftan.webp", zoom: 2.4, at: "50% 18%" },
+  { src: "/image/afrathread-teal-kaftan.webp", zoom: 2.2, at: "50% 78%" },
+];
 
 export function PreshipScene() {
   // 0..2 photos added · 3 sent, waiting · 4 approved
@@ -205,10 +210,10 @@ export function PreshipScene() {
             Photograph the finished piece (front, back, details). The customer approves before you can ship. Catching issues now beats a return later.
           </p>
           <div className="grid grid-cols-4 gap-2">
-            {PHOTOS.slice(0, shown).map((src, i) => (
+            {PHOTOS.slice(0, shown).map((ph, i) => (
               <motion.span key={i} initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }}
                 className="relative aspect-[3/4] overflow-hidden rounded-lg">
-                <Image src={src} alt="" fill className="object-cover" sizes="64px" />
+                <Image src={ph.src} alt="" fill className="object-cover" sizes="160px" style={{ objectPosition: ph.at, transform: `scale(${ph.zoom})`, transformOrigin: ph.at }} />
               </motion.span>
             ))}
             {!sent && (
@@ -220,7 +225,7 @@ export function PreshipScene() {
           <AnimatePresence mode="wait">
             {!sent ? (
               <motion.div key="send" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-col gap-2">
-                <span className="rounded-xl border border-black/10 px-3 py-2 font-ui text-[11px] text-[#3A3A3A]/80">Long sleeves as agreed.</span>
+                <span className="rounded-xl border border-black/10 px-3 py-2 font-ui text-[11px] text-[#3A3A3A]/80">Embroidered placket as agreed.</span>
                 <span className="w-fit self-end rounded-full bg-brand-button px-4 py-2 font-display text-[10px] font-bold uppercase tracking-[0.15em] text-white">Send for approval</span>
               </motion.div>
             ) : step === 3 ? (

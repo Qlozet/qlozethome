@@ -34,7 +34,7 @@
     "description": "If a vendor ships your order late, we credit compensation to your wallet automatically: 5% of their items for each day late, up to 25%. No need to ask.",
     "points": [
       "Credited automatically, every day it's late",
-      "Money in your wallet to spend or withdraw",
+      "Money in your wallet, ready to spend on your next order",
       "Orders very late are cancelled and refunded in full"
     ]
   },
@@ -45,7 +45,7 @@
     "points": [
       "Damaged, wrong, missing or not as described",
       "7-day returns on ready-to-wear",
-      "Refunds to your wallet, to spend or withdraw"
+      "Refunds to your wallet, ready to spend"
     ]
   },
   "conversion": {

@@ -62,7 +62,7 @@ export function CheckoutScene() {
                 <motion.div key="rate" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                   className="flex flex-col gap-2 rounded-xl border border-black/10 p-3">
                   <span className="flex items-baseline justify-between">
-                    <span className="font-display text-xs font-semibold">Adire Studio</span>
+                    <span className="font-display text-xs font-semibold">AfraThread</span>
                     <span className="font-ui text-[10px] text-[#3A3A3A]/55">1 item</span>
                   </span>
                   <span className="flex items-center gap-3">
@@ -133,11 +133,11 @@ export function EstimateScene() {
         label="A product page showing its estimated delivery dates, including the vendor's making time.">
         <div className="flex gap-4">
           <span className="relative h-36 w-24 shrink-0 overflow-hidden rounded-xl bg-[#d8cdbf]">
-            <Image src="/image/bespoke-kaftan-brown-2.png" alt="" fill className="object-cover" sizes="96px" />
+            <Image src="/image/afrathread-teal-kaftan.webp" alt="" fill className="object-cover object-top" sizes="96px" />
           </span>
           <span className="flex min-w-0 flex-col gap-2">
             <span className="font-display text-base font-semibold">Kaftan</span>
-            <span className="font-ui text-xs text-[#3A3A3A]/60">Adire Studio · Lagos</span>
+            <span className="font-ui text-xs text-[#3A3A3A]/60">AfraThread · Lagos</span>
             <span className="font-display text-lg font-semibold">₦50,000</span>
             <motion.span initial={false} animate={{ opacity: step === 1 ? 1 : 0.25 }}
               className="flex items-start gap-1.5 rounded-xl bg-brand-light px-3 py-2 font-ui text-[11px] leading-relaxed text-[#3A3A3A]/85">
@@ -232,7 +232,7 @@ export function OnTimeScene() {
                 className="flex flex-col gap-0.5 rounded-xl bg-[#ecf7ef] px-3 py-2.5">
                 <span className="font-ui text-xs font-semibold text-[#1f5c36]">Late Fulfillment Compensation</span>
                 <span className="font-ui text-[11px] leading-relaxed text-[#1f5c36]/90">
-                  Adire Studio is {step} day{step > 1 ? "s" : ""} late fulfilling order #QL-2047. A ₦2,500 compensation has been credited to you.
+                  AfraThread is {step} day{step > 1 ? "s" : ""} late fulfilling order #QL-2047. A ₦2,500 compensation has been credited to you.
                 </span>
               </motion.div>
             )}

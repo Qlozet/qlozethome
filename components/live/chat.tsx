@@ -69,7 +69,7 @@ export function CustomerChat() {
       <PhoneFrame label="The same conversation in the Qlozet shop, from the customer's side: their messages on the right, the tailor's on the left.">
         <div className="flex h-full flex-col px-3 pb-4 pt-11">
           <div className="flex flex-col border-b border-black/5 pb-2 text-center">
-            <span className="font-display text-[13px] font-semibold">Adire Studio</span>
+            <span className="font-display text-[13px] font-semibold">AfraThread</span>
             <span className="font-ui text-[9.5px] text-[#3A3A3A]/55">Order QL-2051</span>
           </div>
           <div className="flex flex-1 flex-col justify-end gap-1.5 overflow-hidden py-2">

@@ -2,11 +2,12 @@
 
 // Live illustrations for "Explore", in the shop's own words: Discover rows,
 // onboarding (pick looks, follow designers), Your Edit with its why-chips,
+// asking the AI stylist,
 // a store page, and saving to the wishlist.
 
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
-import { Check, Heart, Menu, Search } from "lucide-react";
+import { Check, Clock, Heart, List, Menu, PenLine, Search, Wand2 } from "lucide-react";
 import type { ReactNode } from "react";
 import { PhoneFrame, useStepLoop } from "./kit";
 
@@ -281,6 +282,94 @@ export function StoreScene() {
             </div>
           </div>
         </motion.div>
+      </PhoneFrame>
+    </div>
+  );
+}
+
+// ─── Ask the stylist ─────────────────────────────────────────────────────
+// The shop's search page in stylist mode: suggested questions, the chat
+// thread, then "Recommended for you" with real products from the stores.
+
+const ASK_SUGGESTIONS = [
+  "A comfortable wedding attire for hot weather",
+  "Silk agbada for a naming ceremony",
+  "Ankara styles for a date night",
+];
+const ASK_PICKS = [
+  { src: P.tealKaftan, name: "Teal kaftan set", store: "AfraThread", price: "₦65,000" },
+  { src: P.stripedKaftan, name: "Striped kaftan set", store: "AfraThread", price: "₦68,000" },
+  { src: P.denimShirt, name: "Denim work shirt", store: "BantuBlue", price: "₦28,000" },
+];
+
+export function AskScene() {
+  // 0 suggestions · 1 asked, thinking · 2 answer and picks
+  const { ref, step } = useStepLoop([2400, 1700, 4600], 2);
+  return (
+    <div ref={ref}>
+      <PhoneFrame label="Asking Qlozet's AI stylist for a wedding outfit in hot weather: it answers in a chat and recommends real pieces from Qlozet stores, with the store and price.">
+        <div className="flex h-full flex-col px-3.5 pb-4 pt-11">
+          <div className="flex items-center justify-between">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full border border-black/10"><Clock className="h-3.5 w-3.5" /></span>
+            <span className="flex overflow-hidden rounded-lg border border-black/10">
+              <span className="flex h-7 w-8 items-center justify-center"><Search className="h-3 w-3 text-[#3A3A3A]/50" /></span>
+              <span className="flex h-7 w-8 items-center justify-center bg-brand-darker"><List className="h-3 w-3 text-white" /></span>
+            </span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-full border border-black/10"><PenLine className="h-3.5 w-3.5" /></span>
+          </div>
+
+          <AnimatePresence mode="wait">
+            {step === 0 ? (
+              <motion.div key="start" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-1 flex-col items-center gap-5 pt-8">
+                <span className="flex flex-col items-center gap-1.5 text-center">
+                  <Wand2 className="h-6 w-6 text-[#D4AF37]" strokeWidth={1.5} />
+                  <span className="font-display text-[14px] font-bold">What are you looking for?</span>
+                  <span className="max-w-[200px] font-ui text-[9.5px] text-[#3A3A3A]/60">Search for products or ask our AI stylist anything about fashion</span>
+                </span>
+                <div className="flex w-full flex-col gap-1.5">
+                  <span className="font-display text-[8.5px] font-bold uppercase tracking-[0.1em]">Try asking</span>
+                  {ASK_SUGGESTIONS.map((q, i) => (
+                    <span key={q} className={`rounded-xl border px-3 py-2 font-ui text-[10px] transition-colors ${i === 0 ? "border-brand-darker/40 bg-brand-light" : "border-black/10"}`}>{q}</span>
+                  ))}
+                </div>
+              </motion.div>
+            ) : (
+              <motion.div key="chat" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-1 flex-col gap-2.5 pt-4">
+                <span className="ml-auto max-w-[85%] rounded-[16px_16px_4px_16px] bg-brand-darker px-3 py-2 font-ui text-[10.5px] leading-snug text-white">
+                  {ASK_SUGGESTIONS[0]}
+                </span>
+                {step === 1 ? (
+                  <span className="flex items-center gap-1.5 py-2">
+                    {[0, 150, 300].map((d) => (
+                      <motion.span key={d} className="h-1.5 w-1.5 rounded-full bg-[#D4AF37]" animate={{ y: [0, -3, 0] }} transition={{ duration: 0.6, repeat: Infinity, delay: d / 1000 }} />
+                    ))}
+                    <span className="ml-1 font-ui text-[9.5px] text-[#3A3A3A]/55">Thinking...</span>
+                  </span>
+                ) : (
+                  <>
+                    <motion.span initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
+                      className="max-w-[95%] rounded-[16px_16px_16px_4px] border border-black/10 bg-[#faf8f5] px-3 py-2 font-ui text-[10px] leading-relaxed text-[#3A3A3A]">
+                      For a hot day, keep it light and loose. A kaftan set in a regular fit lets air move, and from your measurements a regular fit will sit well across your shoulders. These would work:
+                    </motion.span>
+                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }} className="flex flex-col gap-1.5">
+                      <span className="font-display text-[11px] font-bold">Recommended for you</span>
+                      <div className="flex gap-1.5">
+                        {ASK_PICKS.map((p) => (
+                          <span key={p.src} className="flex w-[31%] shrink-0 flex-col gap-0.5">
+                            <Tile src={p.src} className="aspect-[3/4]" />
+                            <span className="truncate font-ui text-[8.5px] font-semibold">{p.name}</span>
+                            <span className="truncate font-ui text-[8px] text-[#3A3A3A]/55">{p.store}</span>
+                            <span className="font-ui text-[8.5px] font-bold">{p.price}</span>
+                          </span>
+                        ))}
+                      </div>
+                    </motion.div>
+                  </>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       </PhoneFrame>
     </div>
   );
