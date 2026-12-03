@@ -10,10 +10,26 @@ import { Check, Heart, Search } from "lucide-react";
 import type { ReactNode } from "react";
 import { PhoneFrame, useStepLoop } from "./kit";
 
-const LOOKS = [
-  "/image/bespoke-kaftan-brown-2.png", "/image/afrathread-grey-agbada.webp", "/image/bespoke-kaftan-milk-2.png",
-  "/image/bantublue-teal-kaftan.webp", "/image/afrathread-black-agbada.webp", "/image/bespoke-kaftan-milk-4.png",
-];
+// Products on this page, from the example stores: clothing, Mojacloth's
+// fabrics and accessories, so Explore shows everything the shop sells.
+const P = {
+  greyAgbada: "/image/afrathread-grey-agbada.webp",
+  blackAgbada: "/image/afrathread-black-agbada.webp",
+  tealKaftan: "/image/bantublue-teal-kaftan.webp",
+  stripedKaftan: "/image/bantublue-striped-kaftan.webp",
+  redGown: "/image/himba-red-gown.webp",
+  corsetGown: "/image/himba-corset-gown.webp",
+  ankara: "/image/mojacloth-ankara.webp",
+  velvet: "/image/mojacloth-velvet.webp",
+  asoOke: "/image/mojacloth-aso-oke.webp",
+  floral: "/image/mojacloth-floral-print.webp",
+  bag: "/image/accessory-leather-bag.webp",
+  jewellery: "/image/accessory-gold-jewellery.webp",
+  pumps: "/image/accessory-leather-pumps.webp",
+};
+
+// Outfits for "Pick looks you love": men's and women's.
+const LOOKS = [P.greyAgbada, P.redGown, P.tealKaftan, P.corsetGown, P.blackAgbada, P.stripedKaftan];
 
 function Tile({ src, className = "", children }: { src: string; className?: string; children?: ReactNode }) {
   return (
@@ -34,11 +50,11 @@ function Logo({ src, className = "" }: { src: string; className?: string }) {
 
 // ─── Hero: Discover ──────────────────────────────────────────────────────
 
-const ROWS = [
+const ROWS: { title: string; shops?: boolean; deal?: boolean; items?: string[] }[] = [
   { title: "Top Shops", shops: true },
-  { title: "Curated For You" },
-  { title: "Worth the Hype" },
-  { title: "Vendor Deals", deal: true },
+  { title: "Curated For You", items: [P.redGown, P.greyAgbada, P.ankara, P.tealKaftan, P.bag] },
+  { title: "Worth the Hype", items: [P.blackAgbada, P.jewellery, P.corsetGown, P.asoOke, P.stripedKaftan] },
+  { title: "Vendor Deals", deal: true, items: [P.velvet, P.stripedKaftan, P.pumps, P.floral, P.greyAgbada] },
 ];
 // The example stores used across the site, each with its own logo.
 const SHOPS = [
@@ -70,7 +86,7 @@ export function DiscoverScene() {
                           <span className="w-full truncate text-center font-ui text-[8px]">{s.name}</span>
                         </span>
                       ))
-                    : LOOKS.slice(ri, ri + 4).map((src, i) => (
+                    : (r.items ?? []).map((src, i) => (
                         <Tile key={src + i} src={src} className="h-[78px] w-[56px] shrink-0">
                           {r.deal && i === 0 && <span className="absolute left-1 top-1 rounded-full bg-[#b42318] px-1 font-ui text-[7px] font-bold text-white">20% off</span>}
                         </Tile>
@@ -145,10 +161,10 @@ export function OnboardingScene() {
 
 const PILLARS = ["Your style", "Your fit", "Your budget", "Your favorites", "Trending"];
 const PICKS = [
-  { src: LOOKS[0], name: "Kaftan", price: "₦42,000", why: "Fits you" },
-  { src: LOOKS[2], name: "Linen kaftan", price: "₦38,500", why: "In your budget" },
-  { src: LOOKS[3], name: "Teal kaftan set", price: "₦65,000", why: "Trusted vendor" },
-  { src: LOOKS[5], name: "Ivory set", price: "₦55,000", why: "Your style" },
+  { src: P.redGown, name: "Rose mermaid gown", price: "₦185,000", why: "Fits you" },
+  { src: P.ankara, name: "Ankara wax print", price: "₦9,500 / yd", why: "In your budget" },
+  { src: P.tealKaftan, name: "Teal kaftan set", price: "₦65,000", why: "Trusted vendor" },
+  { src: P.bag, name: "Leather satchel", price: "₦38,000", why: "Your style" },
 ];
 
 export function YourEditScene() {
@@ -184,7 +200,7 @@ export function YourEditScene() {
 // ─── A store page ────────────────────────────────────────────────────────
 
 // House of Himba's pieces: occasion gowns first. The two on sale come first.
-const HIMBA = ["/image/himba-red-gown.webp", "/image/bespoke-outfit-1.webp", "/image/himba-corset-gown.webp", "/image/custom-outfit-1.png"];
+const HIMBA = [P.redGown, "/image/bespoke-outfit-1.webp", P.corsetGown, "/image/custom-outfit-1.png"];
 
 export function StoreScene() {
   // 0 the store · 1 following · 2 filtered to On sale
@@ -243,7 +259,7 @@ export function WishlistScene() {
         <AnimatePresence mode="wait">
           {step < 2 ? (
             <motion.div key="card" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-col items-center gap-3">
-              <Tile src={LOOKS[3]} className="aspect-[3/4] w-48">
+              <Tile src={P.tealKaftan} className="aspect-[3/4] w-48">
                 <motion.span animate={{ scale: step === 1 ? [1, 1.3, 1] : 1 }} transition={{ duration: 0.4 }}
                   className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-white shadow">
                   <Heart className={`h-4 w-4 ${step === 1 ? "fill-[#b42318] text-[#b42318]" : "text-[#111]"}`} />
@@ -264,7 +280,7 @@ export function WishlistScene() {
                 <span className="font-ui text-xs text-[#3A3A3A]/60">3 Items</span>
               </span>
               <div className="grid grid-cols-3 gap-2">
-                {[LOOKS[3], LOOKS[0], LOOKS[5]].map((src) => (
+                {[P.tealKaftan, P.jewellery, P.corsetGown].map((src) => (
                   <Tile key={src} src={src} className="aspect-[3/4]">
                     <span className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-white"><Heart className="h-3 w-3 fill-[#b42318] text-[#b42318]" /></span>
                   </Tile>
