@@ -78,12 +78,12 @@ const STORES: Store[] = [
     bg: "#f1e4cd",
     ink: "#372e2a",
     dark: false,
-    cover: "/image/mojacloth-cover.jpg",
+    cover: "/image/mojacloth-cover-bolts.jpg",
     logo: "/image/mojacloth-logo.png",
     wordmark: { src: "/image/mojacloth-wordmark.png", w: 160, h: 22, className: "h-5 w-auto" },
     chips: ["Ankara", "Aso-oke", "Velvet"],
-    // A busy fabric cover: fade to cream early so the gold "MOJA" reads.
-    fade: [10, 58],
+    // Fade to cream a little early so the thin gold "MOJA" reads.
+    fade: [25, 64],
     products: [
       { src: "/image/mojacloth-ankara.webp", price: "₦9,500 / yd" },
       { src: "/image/mojacloth-aso-oke.webp", price: "₦7,500 / yd" },
