@@ -4,6 +4,7 @@ import { FAQSection } from "@/components/home/FAQ";
 import { ClosingCTA } from "@/components/vendor/VendorDropdownPages/MarketIntelligence/Closing/ClosingCTA";
 import { FeatureSection, LiveHero } from "@/components/live/kit";
 import { ActionScene, AssistantScene, CustomersScene, DashboardScene, DigestScene } from "@/components/live/insights";
+import { TeamScene } from "@/components/live/more";
 
 import navbarData from "@/data/global/navbar.json";
 import footerData from "@/data/global/footer.json";
@@ -19,6 +20,7 @@ export default function MarketIntelligencePage() {
       <FeatureSection id="actions" copy={page.actions} visual={<ActionScene />} />
       <FeatureSection id="digest" copy={page.digest} visual={<DigestScene />} flip tint />
       <FeatureSection id="customers" copy={page.customers} visual={<CustomersScene />} />
+      <FeatureSection id="team" copy={page.team} visual={<TeamScene />} flip tint />
       <FAQSection data={faqData} />
       <ClosingCTA data={page.closing} />
       <Footer data={footerData} />

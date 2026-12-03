@@ -39,6 +39,16 @@
       "Keep more than one set"
     ]
   },
+  "family": {
+    "badge": "Family",
+    "title": "Measure once for everyone you dress",
+    "description": "Save measurements for yourself, your partner, your parents and your kids. When you customise an outfit, pick whose measurements it's made to, so one order can dress the whole family.",
+    "points": [
+      "A named set for each person",
+      "Pick who each outfit is for",
+      "One order, made to several people's measurements"
+    ]
+  },
   "order": {
     "badge": "Made to measure",
     "title": "Nothing missing when you order",

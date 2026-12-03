@@ -3,6 +3,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ClosingSection } from "@/components/user/MeasurementPage/Closing/ClosingSection";
 import { FeatureSection, LiveHero } from "@/components/live/kit";
 import { MeasureWays, OrderCheck, OutlineFlow, ScanPhone, ScanResultPhone } from "@/components/live/measure";
+import { FamilyScene } from "@/components/live/more";
 
 import navbarData from "@/data/global/navbar.json";
 import footerData from "@/data/global/footer.json";
@@ -16,7 +17,8 @@ export default function MeasurementPage() {
       <FeatureSection id="ways" copy={page.ways} visual={<MeasureWays />} flip tint />
       <FeatureSection id="privacy" copy={page.privacy} visual={<OutlineFlow />} />
       <FeatureSection id="review" copy={page.result} visual={<ScanResultPhone />} flip tint />
-      <FeatureSection id="order" copy={page.order} visual={<OrderCheck />} />
+      <FeatureSection id="family" copy={page.family} visual={<FamilyScene />} />
+      <FeatureSection id="order" copy={page.order} visual={<OrderCheck />} flip tint />
       <ClosingSection data={page.closing} />
       <Footer data={footerData} />
     </div>

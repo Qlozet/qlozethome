@@ -4,6 +4,7 @@ import { FAQSection } from "@/components/home/FAQ";
 import { VendorClosingSection } from "@/components/vendor/VendorDropdownPages/FlexibleSellingOptions/Closing/VendorClosingSection";
 import { FeatureSection, LiveHero } from "@/components/live/kit";
 import { BoltScene, CapacityScene, ModeFormScene, StyleOptionsScene } from "@/components/live/selling";
+import { DealsScene, PreviewScene } from "@/components/live/more";
 
 import navbarData from "@/data/global/navbar.json";
 import footerData from "@/data/global/footer.json";
@@ -18,6 +19,8 @@ export default function FlexibleSellingOptionsPage() {
       <FeatureSection id="made-to-order" copy={page.styles} visual={<StyleOptionsScene />} flip tint />
       <FeatureSection id="fabric" copy={page.fabric} visual={<BoltScene />} />
       <FeatureSection id="capacity" copy={page.capacity} visual={<CapacityScene />} flip tint />
+      <FeatureSection id="deals" copy={page.deals} visual={<DealsScene />} />
+      <FeatureSection id="preview" copy={page.preview} visual={<PreviewScene />} flip tint />
       <FAQSection data={faqData} />
       <VendorClosingSection data={page.closing} />
       <Footer data={footerData} />

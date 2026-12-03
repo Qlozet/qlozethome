@@ -48,6 +48,16 @@
       "Order history for each customer"
     ]
   },
+  "team": {
+    "badge": "Your team",
+    "title": "Bring your team, keep control",
+    "description": "Invite staff and give each a role: operations, customer support, sales, marketing, tailor or data analyst. Each sees what their job needs, notifications go to the people who handle them, and if you run more than one store you switch between them without a second login.",
+    "points": [
+      "A role for every job in the workshop",
+      "Notifications go to the right person",
+      "Several stores, one login"
+    ]
+  },
   "closing": {
     "title": "Turn Data Into Growth",
     "description": "Your numbers, your customers and an assistant that knows your store. Spend less time guessing.",

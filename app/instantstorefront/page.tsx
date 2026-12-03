@@ -5,6 +5,7 @@ import { ClosingSection } from "@/components/vendor/VendorDropdownPages/InstantS
 import { FeatureSection, LiveHero } from "@/components/live/kit";
 import { ReviewsScene, StoreLinkScene, StoreProfileScene, StorefrontScene } from "@/components/live/storefront";
 import { StoreRowSection } from "@/components/live/store-row";
+import { VerifiedScene } from "@/components/live/more";
 
 import navbarData from "@/data/global/navbar.json";
 import footerData from "@/data/global/footer.json";
@@ -20,6 +21,7 @@ export default function InstantStorefrontPage() {
       <FeatureSection id="profile" copy={page.profile} visual={<StoreProfileScene />} flip tint />
       <FeatureSection id="address" copy={page.address} visual={<StoreLinkScene />} />
       <FeatureSection id="reviews" copy={page.reviews} visual={<ReviewsScene />} flip tint />
+      <FeatureSection id="verified" copy={page.verified} visual={<VerifiedScene />} />
       <FAQSection data={faqData} />
       <ClosingSection data={page.closing} />
       <Footer data={footerData} />

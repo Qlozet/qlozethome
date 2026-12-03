@@ -43,6 +43,16 @@
       "Only people who bought and received it can review"
     ]
   },
+  "verified": {
+    "badge": "Verified",
+    "title": "A badge shoppers can trust",
+    "description": "Verify your business once through our verification partner. Verified stores show a badge next to their name, so shoppers know who they're buying from.",
+    "points": [
+      "Business and identity checks in one flow",
+      "A verified badge on your store page",
+      "For registered businesses"
+    ]
+  },
   "closing": {
     "title": "Your Store. Your Brand. Your Future.",
     "description": "Qlozet gives you a store page, payments and delivery from day one. Start building your brand today.",

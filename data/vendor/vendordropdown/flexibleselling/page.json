@@ -38,6 +38,26 @@
       "Accept a customer's fabric from another store"
     ]
   },
+  "deals": {
+    "badge": "Deals and collections",
+    "title": "Run a sale, group your best pieces",
+    "description": "Create discounts as a percentage or a fixed amount, across your whole store or for one category, or run a flash deal with a countdown. Group pieces into collections shoppers can browse on your store page.",
+    "points": [
+      "Percentage or fixed, store-wide or by category",
+      "Flash deals with a countdown on your store",
+      "Collections shoppers can browse"
+    ]
+  },
+  "preview": {
+    "badge": "Before it goes live",
+    "title": "See your listing as shoppers will",
+    "description": "Preview opens your listing on the real shop page, even as a draft or while it's under review, and tells you why shoppers can't see it yet. Attach a size guide once and its sizes apply to matching products. Add videos to show how a piece moves.",
+    "points": [
+      "Preview drafts and listings under review",
+      "Size guides applied to matching products",
+      "Product videos next to the photos"
+    ]
+  },
   "closing": {
     "title": "Your Business. Your Rules. Your Growth.",
     "description": "Ready-to-wear, made to order, fabric and accessories, all from one store.",
