@@ -24,6 +24,14 @@ function Tile({ src, className = "", children }: { src: string; className?: stri
   );
 }
 
+function Logo({ src, className = "" }: { src: string; className?: string }) {
+  return (
+    <span className={`relative block shrink-0 overflow-hidden rounded-full border border-black/5 ${className}`}>
+      <Image src={src} alt="" fill className="object-cover" sizes="48px" />
+    </span>
+  );
+}
+
 // ─── Hero: Discover ──────────────────────────────────────────────────────
 
 const ROWS = [
@@ -32,7 +40,13 @@ const ROWS = [
   { title: "Worth the Hype" },
   { title: "Vendor Deals", deal: true },
 ];
-const SHOPS = ["Adire Studio", "Kola Tailoring", "Ife Couture", "Oba Threads"];
+// The example stores used across the site, each with its own logo.
+const SHOPS = [
+  { name: "House of Himba", logo: "/image/houseofhimba-logo.png" },
+  { name: "BantuBlue", logo: "/image/bantublue-logo.png" },
+  { name: "AfraThread", logo: "/image/afrathread-logo.png" },
+  { name: "Mojacloth", logo: "/image/mojacloth-logo.png" },
+];
 
 export function DiscoverScene() {
   const { ref, step } = useStepLoop([2400, 2400, 2400, 2400], 0);
@@ -50,10 +64,10 @@ export function DiscoverScene() {
                 <span className={`font-display text-[11px] font-semibold transition-colors ${ri === step ? "text-[#111]" : "text-[#3A3A3A]/55"}`}>{r.title}</span>
                 <motion.div className="flex gap-1.5" animate={{ x: ri === step ? -40 : 0 }} transition={{ duration: 2, ease: "easeInOut" }}>
                   {r.shops
-                    ? SHOPS.map((s, i) => (
-                        <span key={s} className="flex w-[62px] shrink-0 flex-col items-center gap-1">
-                          <Tile src={LOOKS[i]} className="h-[46px] w-[46px] rounded-full" />
-                          <span className="w-full truncate text-center font-ui text-[8px]">{s}</span>
+                    ? SHOPS.map((s) => (
+                        <span key={s.name} className="flex w-[62px] shrink-0 flex-col items-center gap-1">
+                          <Logo src={s.logo} className="h-[46px] w-[46px]" />
+                          <span className="w-full truncate text-center font-ui text-[8px]">{s.name}</span>
                         </span>
                       ))
                     : LOOKS.slice(ri, ri + 4).map((src, i) => (
@@ -108,9 +122,9 @@ export function OnboardingScene() {
                 {SHOPS.slice(0, 3).map((s, i) => {
                   const on = step === 5 && i < 2;
                   return (
-                    <span key={s} className="flex items-center gap-2 rounded-xl border border-black/10 p-2">
-                      <Tile src={LOOKS[i * 2]} className="h-9 w-9 rounded-full" />
-                      <span className="flex-1 font-ui text-[11px] font-medium">{s}</span>
+                    <span key={s.name} className="flex items-center gap-2 rounded-xl border border-black/10 p-2">
+                      <Logo src={s.logo} className="h-9 w-9" />
+                      <span className="flex-1 font-ui text-[11px] font-medium">{s.name}</span>
                       <span className={`rounded-full px-2 py-1 font-display text-[8px] font-bold uppercase tracking-[0.1em] ${on ? "bg-brand-darker text-white" : "border border-brand-darker/25 text-brand-darker"}`}>{on ? "Following" : "Follow"}</span>
                     </span>
                   );
@@ -175,12 +189,12 @@ export function StoreScene() {
   const items = step === 2 ? [LOOKS[0], LOOKS[3]] : [LOOKS[0], LOOKS[2], LOOKS[3], LOOKS[5]];
   return (
     <div ref={ref}>
-      <PhoneFrame label="A store page on Qlozet: the store's rating and reviews, a Follow button, collections, filters and its products.">
+      <PhoneFrame label="A store page on Qlozet, House of Himba: the store's rating and reviews, a Follow button, collections, filters and its products.">
         <div className="flex h-full flex-col gap-2.5 px-3.5 pb-4 pt-11">
           <div className="flex items-center gap-2.5">
-            <Tile src={LOOKS[1]} className="h-11 w-11 rounded-full" />
+            <Logo src={SHOPS[0].logo} className="h-11 w-11" />
             <span className="flex flex-1 flex-col">
-              <span className="font-display text-[13px] font-semibold">Adire Studio</span>
+              <span className="whitespace-nowrap font-display text-[12px] font-semibold">{SHOPS[0].name}</span>
               <span className="font-ui text-[9.5px] text-[#3A3A3A]/65">4.8 ★ 23 Reviews</span>
             </span>
             <span className={`rounded-full px-2.5 py-1 font-display text-[8px] font-bold tracking-[0.12em] transition-colors ${step >= 1 ? "bg-brand-darker text-white" : "border border-brand-darker/30 text-brand-darker"}`}>
