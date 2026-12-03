@@ -197,10 +197,10 @@ function Toggle({ on }: { on: boolean }) {
 
 // AfraThread's pieces; dimmed while the store is fully booked.
 const AFRA_PRODUCTS = [
+  { src: "/image/afrathread-black-agbada.webp", price: "₦145,000" },
   { src: "/image/bespoke-kaftan-pattern.png", price: "₦68,000" },
+  { src: "/image/afrathread-grey-agbada.webp", price: "₦135,000" },
   { src: "/image/bespoke-kaftan-milk-1.png", price: "₦52,000" },
-  { src: "/image/bespoke-agbada-orange.webp", price: "₦95,000" },
-  { src: "/image/bespoke-kaftan-brown-2.png", price: "₦49,000" },
 ];
 
 export function CapacityScene() {
@@ -252,7 +252,7 @@ export function CapacityScene() {
               {AFRA_PRODUCTS.map((p) => (
                 <span key={p.src} className="flex flex-col gap-0.5">
                   <span className="relative block aspect-[3/4] overflow-hidden rounded-lg bg-[#d8cdbf]">
-                    <Image src={p.src} alt="" fill className="object-cover" sizes="100px" />
+                    <Image src={p.src} alt="" fill className="object-cover object-top" sizes="100px" />
                   </span>
                   <span className="font-ui text-[8.5px] font-semibold text-white">{p.price}</span>
                 </span>

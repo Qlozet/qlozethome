@@ -11,14 +11,14 @@ import type { ReactNode } from "react";
 import { PhoneFrame, useStepLoop } from "./kit";
 
 const LOOKS = [
-  "/image/bespoke-kaftan-brown-2.png", "/image/bespoke-agbada-orange.webp", "/image/bespoke-kaftan-milk-2.png",
-  "/image/bespoke-kaftan-blue-1.png", "/image/bespoke-agbada-lime.webp", "/image/bespoke-kaftan-milk-4.png",
+  "/image/bespoke-kaftan-brown-2.png", "/image/afrathread-grey-agbada.webp", "/image/bespoke-kaftan-milk-2.png",
+  "/image/bantublue-teal-kaftan.webp", "/image/afrathread-black-agbada.webp", "/image/bespoke-kaftan-milk-4.png",
 ];
 
 function Tile({ src, className = "", children }: { src: string; className?: string; children?: ReactNode }) {
   return (
     <span className={`relative block overflow-hidden rounded-xl bg-[#d8cdbf] ${className}`}>
-      <Image src={src} alt="" fill className="object-cover" sizes="120px" />
+      <Image src={src} alt="" fill className="object-cover object-top" sizes="120px" />
       {children}
     </span>
   );
@@ -147,7 +147,7 @@ const PILLARS = ["Your style", "Your fit", "Your budget", "Your favorites", "Tre
 const PICKS = [
   { src: LOOKS[0], name: "Kaftan", price: "₦42,000", why: "Fits you" },
   { src: LOOKS[2], name: "Linen kaftan", price: "₦38,500", why: "In your budget" },
-  { src: LOOKS[3], name: "Teal kaftan", price: "₦47,000", why: "Trusted vendor" },
+  { src: LOOKS[3], name: "Teal kaftan set", price: "₦65,000", why: "Trusted vendor" },
   { src: LOOKS[5], name: "Ivory set", price: "₦55,000", why: "Your style" },
 ];
 
@@ -183,10 +183,13 @@ export function YourEditScene() {
 
 // ─── A store page ────────────────────────────────────────────────────────
 
+// House of Himba's pieces: occasion gowns first. The two on sale come first.
+const HIMBA = ["/image/himba-red-gown.webp", "/image/bespoke-outfit-1.webp", "/image/himba-corset-gown.webp", "/image/custom-outfit-1.png"];
+
 export function StoreScene() {
   // 0 the store · 1 following · 2 filtered to On sale
   const { ref, step } = useStepLoop([2000, 1800, 3000], 1);
-  const items = step === 2 ? [LOOKS[0], LOOKS[3]] : [LOOKS[0], LOOKS[2], LOOKS[3], LOOKS[5]];
+  const items = step === 2 ? [HIMBA[0], HIMBA[1]] : HIMBA;
   return (
     <div ref={ref}>
       <PhoneFrame label="A store page on Qlozet, House of Himba: the store's rating and reviews, a Follow button, collections, filters and its products.">
@@ -202,7 +205,7 @@ export function StoreScene() {
             </span>
           </div>
           <div className="flex gap-1">
-            {["All", "Kaftans", "Agbada", "Sets"].map((c, i) => (
+            {["All", "Gowns", "Dresses", "Sets"].map((c, i) => (
               <span key={c} className={`rounded-full px-2 py-0.5 font-ui text-[9px] ${i === 0 ? "bg-brand-darker text-white" : "bg-brand-light text-[#3A3A3A]/75"}`}>{c}</span>
             ))}
           </div>
@@ -246,7 +249,7 @@ export function WishlistScene() {
                   <Heart className={`h-4 w-4 ${step === 1 ? "fill-[#b42318] text-[#b42318]" : "text-[#111]"}`} />
                 </motion.span>
               </Tile>
-              <span className="font-ui text-sm font-medium">Teal kaftan · ₦47,000</span>
+              <span className="font-ui text-sm font-medium">Teal kaftan set · ₦65,000</span>
               <AnimatePresence>
                 {step === 1 && (
                   <motion.span initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}

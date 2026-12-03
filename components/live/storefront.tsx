@@ -15,7 +15,7 @@ import { ConsolePanel, PhoneFrame, useStepLoop } from "./kit";
 function Tile({ src, className = "", children }: { src: string; className?: string; children?: ReactNode }) {
   return (
     <span className={`relative block overflow-hidden rounded-xl bg-[#d8cdbf] ${className}`}>
-      <Image src={src} alt="" fill className="object-cover" sizes="140px" />
+      <Image src={src} alt="" fill className="object-cover object-top" sizes="140px" />
       {children}
     </span>
   );
@@ -33,9 +33,9 @@ const BB = {
 
 const BB_PRODUCTS = [
   { src: "/image/blue-bespoke-1.png", name: "Fan sleeve wrap set", price: "₦85,000", kaftan: false },
-  { src: "/image/bespoke-kaftan-blue-1.png", name: "Teal kaftan", price: "₦50,000", kaftan: true },
+  { src: "/image/bantublue-teal-kaftan.webp", name: "Teal kaftan set", price: "₦65,000", kaftan: true },
   { src: "/image/blue-bespoke-3.png", name: "Velvet wrap set", price: "₦92,000", kaftan: false },
-  { src: "/image/bespoke-kaftan-milk-4.png", name: "Milk kaftan", price: "₦47,000", kaftan: true },
+  { src: "/image/bantublue-striped-kaftan.webp", name: "Striped kaftan set", price: "₦68,000", kaftan: true },
 ];
 
 // Store colours that suit the brand: its own sky blue, a deep indigo, sand
