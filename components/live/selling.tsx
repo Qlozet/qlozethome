@@ -195,6 +195,14 @@ function Toggle({ on }: { on: boolean }) {
   );
 }
 
+// AfraThread's pieces; dimmed while the store is fully booked.
+const AFRA_PRODUCTS = [
+  { src: "/image/bespoke-kaftan-pattern.png", price: "₦68,000" },
+  { src: "/image/bespoke-kaftan-milk-1.png", price: "₦52,000" },
+  { src: "/image/bespoke-agbada-orange.webp", price: "₦95,000" },
+  { src: "/image/bespoke-kaftan-brown-2.png", price: "₦49,000" },
+];
+
 export function CapacityScene() {
   // 0 settings · 1 at capacity, shoppers see fully booked
   const { ref, step } = useStepLoop([2600, 3600], 1);
@@ -221,21 +229,35 @@ export function CapacityScene() {
       </ConsolePanel>
       <PhoneFrame label="A shopper sees the store as fully booked until you finish an order.">
         <div className="flex h-full flex-col">
+          {/* The example store here is AfraThread: navy, with a white logo. */}
           <div className="relative h-[46%] w-full">
-            <Image src="/image/bespoke-kaftan-brown-5.png" alt="" fill className="object-cover object-top" sizes="200px" />
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#5a3825]" />
-            <span className="absolute bottom-4 left-0 right-0 text-center font-display text-base font-bold tracking-[0.12em] text-white">ADIRE STUDIO</span>
+            <Image src="/image/afrathread-cover.jpg" alt="" fill className="object-cover object-[68%_center]" sizes="200px" />
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#071d3f]/40 to-[#071d3f]" />
+            <span className="absolute bottom-3 left-0 right-0 flex justify-center">
+              <Image src="/image/afrathread-logo-white.png" alt="AfraThread" width={80} height={64} className="h-14 w-auto" />
+            </span>
           </div>
-          <div className="flex flex-1 flex-col gap-2 bg-[#5a3825] px-3 pt-2">
+          <div className="flex flex-1 flex-col gap-2 overflow-hidden bg-[#071d3f] px-3 pt-2">
             <AnimatePresence>
               {step === 1 && (
                 <motion.span initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-                  className="rounded-lg bg-white/95 px-2.5 py-1.5 text-center font-ui text-[9px] font-semibold text-[#5a3825]">
+                  className="rounded-lg bg-white/95 px-2.5 py-1.5 text-center font-ui text-[9px] font-semibold text-[#071d3f]">
                   Fully booked. Not taking new orders right now.
                 </motion.span>
               )}
             </AnimatePresence>
             <span className="text-center font-ui text-[9px] text-white/80">4.8 ★ 23 Reviews</span>
+            <span className="mt-1 font-display text-[11px] font-semibold text-white">Products</span>
+            <motion.div className="grid grid-cols-2 gap-1.5" animate={{ opacity: step === 1 ? 0.45 : 1 }} transition={{ duration: 0.5 }}>
+              {AFRA_PRODUCTS.map((p) => (
+                <span key={p.src} className="flex flex-col gap-0.5">
+                  <span className="relative block aspect-[3/4] overflow-hidden rounded-lg bg-[#d8cdbf]">
+                    <Image src={p.src} alt="" fill className="object-cover" sizes="100px" />
+                  </span>
+                  <span className="font-ui text-[8.5px] font-semibold text-white">{p.price}</span>
+                </span>
+              ))}
+            </motion.div>
           </div>
         </div>
       </PhoneFrame>
