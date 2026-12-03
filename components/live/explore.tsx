@@ -19,6 +19,17 @@ const P = {
   stripedKaftan: "/image/afrathread-striped-kaftan.webp",
   redGown: "/image/himba-red-gown.webp",
   corsetGown: "/image/himba-corset-gown.webp",
+  plumSuit: "/image/himba-plum-suit.webp",
+  setFloral: "/image/himba-set-floral.webp",
+  setEmerald: "/image/himba-set-emerald.webp",
+  setChocolate: "/image/himba-set-chocolate.webp",
+  topHighNeck: "/image/himba-top-high-neck.webp",
+  topSweetheart: "/image/himba-top-sweetheart.webp",
+  topFan: "/image/himba-top-fan-sleeve.webp",
+  denimJacket: "/image/bantublue-denim-jacket.webp",
+  sherpaJacket: "/image/bantublue-sherpa-jacket.webp",
+  dungarees: "/image/bantublue-dungarees.webp",
+  denimShirt: "/image/bantublue-denim-shirt.webp",
   ankara: "/image/mojacloth-ankara.webp",
   velvet: "/image/mojacloth-velvet.webp",
   asoOke: "/image/mojacloth-aso-oke.webp",
@@ -29,7 +40,7 @@ const P = {
 };
 
 // Outfits for "Pick looks you love": men's and women's.
-const LOOKS = [P.greyAgbada, P.redGown, P.tealKaftan, P.corsetGown, P.blackAgbada, P.stripedKaftan];
+const LOOKS = [P.corsetGown, P.denimShirt, P.tealKaftan, P.topHighNeck, P.setChocolate, P.blackAgbada];
 
 function Tile({ src, className = "", children }: { src: string; className?: string; children?: ReactNode }) {
   return (
@@ -40,9 +51,9 @@ function Tile({ src, className = "", children }: { src: string; className?: stri
   );
 }
 
-function Logo({ src, className = "" }: { src: string; className?: string }) {
+function Logo({ src, className = "", square = false }: { src: string; className?: string; square?: boolean }) {
   return (
-    <span className={`relative block shrink-0 overflow-hidden rounded-full border border-black/5 ${className}`}>
+    <span className={`relative block shrink-0 overflow-hidden border border-black/5 ${square ? "rounded-xl" : "rounded-full"} ${className}`}>
       <Image src={src} alt="" fill className="object-cover" sizes="48px" />
     </span>
   );
@@ -52,9 +63,9 @@ function Logo({ src, className = "" }: { src: string; className?: string }) {
 
 const ROWS: { title: string; shops?: boolean; deal?: boolean; items?: string[] }[] = [
   { title: "Top Shops", shops: true },
-  { title: "Curated For You", items: [P.redGown, P.greyAgbada, P.ankara, P.tealKaftan, P.bag] },
-  { title: "Worth the Hype", items: [P.blackAgbada, P.jewellery, P.corsetGown, P.asoOke, P.stripedKaftan] },
-  { title: "Vendor Deals", deal: true, items: [P.velvet, P.stripedKaftan, P.pumps, P.floral, P.greyAgbada] },
+  { title: "Curated For You", items: [P.redGown, P.denimJacket, P.greyAgbada, P.setFloral, P.bag] },
+  { title: "Worth the Hype", items: [P.plumSuit, P.ankara, P.dungarees, P.blackAgbada, P.jewellery] },
+  { title: "Vendor Deals", deal: true, items: [P.setEmerald, P.sherpaJacket, P.velvet, P.stripedKaftan, P.pumps] },
 ];
 // The example stores used across the site, each with its own logo.
 const SHOPS = [
@@ -68,7 +79,7 @@ export function DiscoverScene() {
   const { ref, step } = useStepLoop([2400, 2400, 2400, 2400], 0);
   return (
     <div ref={ref}>
-      <PhoneFrame label="The Discover page in the Qlozet shop: rows of Top Shops, Curated For You, Worth the Hype and Vendor Deals.">
+      <PhoneFrame label="The Discover page in the Qlozet shop: Top Shops as logo tiles, then rows of Curated For You, Worth the Hype and Vendor Deals mixing clothing, fabric and accessories.">
         <div className="flex h-full flex-col gap-3 px-3.5 pb-4 pt-11">
           <span className="font-display text-[20px] font-semibold">Discover</span>
           <span className="flex items-center gap-2 rounded-full bg-brand-light px-3 py-2 font-ui text-[10px] text-[#3A3A3A]/55">
@@ -78,12 +89,12 @@ export function DiscoverScene() {
             {ROWS.map((r, ri) => (
               <div key={r.title} className="flex flex-col gap-1.5">
                 <span className={`font-display text-[11px] font-semibold transition-colors ${ri === step ? "text-[#111]" : "text-[#3A3A3A]/55"}`}>{r.title}</span>
-                <motion.div className="flex gap-1.5" animate={{ x: ri === step ? -40 : 0 }} transition={{ duration: 2, ease: "easeInOut" }}>
+                <motion.div className="flex gap-1.5" animate={{ x: ri === step && !r.shops ? -40 : 0 }} transition={{ duration: 2, ease: "easeInOut" }}>
                   {r.shops
                     ? SHOPS.map((s) => (
-                        <span key={s.name} className="flex w-[62px] shrink-0 flex-col items-center gap-1">
-                          <Logo src={s.logo} className="h-[46px] w-[46px]" />
-                          <span className="w-full truncate text-center font-ui text-[8px]">{s.name}</span>
+                        <span key={s.name} title={s.name} className="shrink-0">
+                          <Logo src={s.logo} square className="h-[54px] w-[54px]" />
+                          <span className="sr-only">{s.name}</span>
                         </span>
                       ))
                     : (r.items ?? []).map((src, i) => (
@@ -161,9 +172,9 @@ export function OnboardingScene() {
 
 const PILLARS = ["Your style", "Your fit", "Your budget", "Your favorites", "Trending"];
 const PICKS = [
-  { src: P.redGown, name: "Rose mermaid gown", price: "₦185,000", why: "Fits you" },
-  { src: P.ankara, name: "Ankara wax print", price: "₦9,500 / yd", why: "In your budget" },
-  { src: P.tealKaftan, name: "Teal kaftan set", price: "₦65,000", why: "Trusted vendor" },
+  { src: P.topSweetheart, name: "Sweetheart wrap set", price: "₦87,000", why: "Fits you" },
+  { src: P.asoOke, name: "Striped aso-oke", price: "₦7,500 / yd", why: "In your budget" },
+  { src: P.greyAgbada, name: "Embroidered agbada", price: "₦135,000", why: "Trusted vendor" },
   { src: P.bag, name: "Leather satchel", price: "₦38,000", why: "Your style" },
 ];
 
@@ -287,13 +298,13 @@ export function WishlistScene() {
         <AnimatePresence mode="wait">
           {step < 2 ? (
             <motion.div key="card" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-col items-center gap-3">
-              <Tile src={P.tealKaftan} className="aspect-[3/4] w-48">
+              <Tile src={P.topFan} className="aspect-[3/4] w-48">
                 <motion.span animate={{ scale: step === 1 ? [1, 1.3, 1] : 1 }} transition={{ duration: 0.4 }}
                   className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-white shadow">
                   <Heart className={`h-4 w-4 ${step === 1 ? "fill-[#b42318] text-[#b42318]" : "text-[#111]"}`} />
                 </motion.span>
               </Tile>
-              <span className="font-ui text-sm font-medium">Teal kaftan set · ₦65,000</span>
+              <span className="font-ui text-sm font-medium">Striped fan sleeve set · ₦85,000</span>
               <AnimatePresence>
                 {step === 1 && (
                   <motion.span initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
@@ -308,7 +319,7 @@ export function WishlistScene() {
                 <span className="font-ui text-xs text-[#3A3A3A]/60">3 Items</span>
               </span>
               <div className="grid grid-cols-3 gap-2">
-                {[P.tealKaftan, P.jewellery, P.corsetGown].map((src) => (
+                {[P.topFan, P.floral, P.denimJacket].map((src) => (
                   <Tile key={src} src={src} className="aspect-[3/4]">
                     <span className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-white"><Heart className="h-3 w-3 fill-[#b42318] text-[#b42318]" /></span>
                   </Tile>
