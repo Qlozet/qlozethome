@@ -32,10 +32,10 @@ const BB = {
 };
 
 const BB_PRODUCTS = [
-  { src: "/image/blue-bespoke-1.png", name: "Fan sleeve wrap set", price: "₦85,000", kaftan: false },
-  { src: "/image/bantublue-teal-kaftan.webp", name: "Teal kaftan set", price: "₦65,000", kaftan: true },
-  { src: "/image/blue-bespoke-3.png", name: "Velvet wrap set", price: "₦92,000", kaftan: false },
-  { src: "/image/bantublue-striped-kaftan.webp", name: "Striped kaftan set", price: "₦68,000", kaftan: true },
+  { src: "/image/bantublue-denim-jacket.webp", name: "Oversized denim jacket", price: "₦45,000", jacket: true },
+  { src: "/image/bantublue-dungarees.webp", name: "Light wash dungarees", price: "₦42,000", jacket: false },
+  { src: "/image/bantublue-sherpa-jacket.webp", name: "Sherpa-lined denim jacket", price: "₦52,000", jacket: true },
+  { src: "/image/bantublue-denim-shirt.webp", name: "Denim work shirt", price: "₦28,000", jacket: false },
 ];
 
 // Store colours that suit the brand: its own sky blue, a deep indigo, sand
@@ -52,7 +52,7 @@ const ACCENTS = [
 export function StorefrontScene() {
   // 0 the top of the store · 1 scrolled to products · 2 searching
   const { ref, step } = useStepLoop([2600, 2400, 2800], 0);
-  const products = step === 2 ? BB_PRODUCTS.filter((p) => p.kaftan) : BB_PRODUCTS;
+  const products = step === 2 ? BB_PRODUCTS.filter((p) => p.jacket) : BB_PRODUCTS;
   return (
     <div ref={ref}>
       <PhoneFrame label="A Qlozet store page for BantuBlue: a cover photo, the store's logo and name, its rating, deals and collections in the store's light blue, then its products with search and filters.">
@@ -75,7 +75,7 @@ export function StorefrontScene() {
           <div className="flex flex-col gap-2.5 px-3.5 pb-3 pt-1" style={{ background: BB.blue }}>
             <div className="flex flex-wrap gap-1">
               <span className="rounded-full bg-[#b42318] px-2 py-0.5 font-ui text-[9px] font-semibold text-white">2 Deals</span>
-              {["Shop all", "Sets", "Kaftans", "New in"].map((c) => (
+              {["Shop all", "Jackets", "Shirts"].map((c) => (
                 <span key={c} className="rounded-full bg-white/50 px-2 py-0.5 font-ui text-[9px]" style={{ color: BB.ink }}>{c}</span>
               ))}
             </div>
@@ -84,7 +84,7 @@ export function StorefrontScene() {
           <div className="flex flex-1 flex-col gap-2 px-3.5 pb-4 pt-3" style={{ background: BB.blue, color: BB.ink }}>
             <span className="font-display text-[13px] font-semibold">Products</span>
             <span className={`flex items-center gap-1.5 rounded-full border bg-white/40 px-2.5 py-1.5 font-ui text-[9.5px] transition-colors ${step === 2 ? "border-black/40 text-[#111]" : "border-black/10 text-[#373125]/60"}`}>
-              <Search className="h-3 w-3" />{step === 2 ? "kaftan" : "Search BantuBlue..."}
+              <Search className="h-3 w-3" />{step === 2 ? "jacket" : "Search BantuBlue..."}
             </span>
             <div className="flex gap-1">
               {["Sort by", "On sale", "Price", "In-stock"].map((f) => (
@@ -170,7 +170,7 @@ export function StoreProfileScene() {
           <span className="flex min-h-[54px] flex-col gap-0.5 rounded-lg border border-black/10 px-2.5 py-1.5">
             <span className="font-ui text-[9px] text-[#3A3A3A]/55">About the store</span>
             <span className="font-ui text-[11px] leading-relaxed">
-              {step === 3 ? "Indigo and sky blue sets and kaftans, cut to your measurements in Lekki." : <span className="text-[#3A3A3A]/35">Tell shoppers what you make</span>}
+              {step === 3 ? "Denim jackets, shirts and dungarees, cut to your measurements in Lekki." : <span className="text-[#3A3A3A]/35">Tell shoppers what you make</span>}
             </span>
           </span>
         </div>
@@ -231,7 +231,7 @@ export function StoreLinkScene() {
                 <span className="font-ui text-[10px] text-[#3A3A3A]/55">shop.qlozet.app</span>
               </div>
             </div>
-            <span className="block px-2 pb-1 pt-1.5 font-ui text-[11px] text-[#1b1714]">New wrap sets are in! shop.qlozet.app/s/bantublue</span>
+            <span className="block px-2 pb-1 pt-1.5 font-ui text-[11px] text-[#1b1714]">New denim jackets are in! shop.qlozet.app/s/bantublue</span>
           </motion.div>
         )}
       </AnimatePresence>
@@ -269,8 +269,8 @@ export function ReviewsScene() {
             </span>
           </div>
           {[
-            { who: "Tolu A.", text: "The fit was spot on and it came two days early. The blue is even richer in person.", look: BB_PRODUCTS[0].src },
-            { who: "Verified buyer", text: "Beautiful kaftan, well finished. Will order again for my brother's wedding.", look: BB_PRODUCTS[1].src },
+            { who: "Tolu A.", text: "The fit was spot on and it came two days early. The wash is even better in person.", look: BB_PRODUCTS[0].src },
+            { who: "Verified buyer", text: "Solid denim, well finished. Ordering another one for my brother.", look: BB_PRODUCTS[1].src },
           ].map((r, i) => (
             <motion.div key={r.who} initial={false} animate={{ opacity: step >= 1 ? 1 : 0, y: step >= 1 ? 0 : 8 }} transition={{ delay: 0.3 + i * 0.2 }}
               className="flex gap-2.5 rounded-xl border border-black/10 p-2.5">

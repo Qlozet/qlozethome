@@ -198,9 +198,9 @@ function Toggle({ on }: { on: boolean }) {
 // AfraThread's pieces; dimmed while the store is fully booked.
 const AFRA_PRODUCTS = [
   { src: "/image/afrathread-black-agbada.webp", price: "₦145,000" },
-  { src: "/image/bespoke-kaftan-pattern.png", price: "₦68,000" },
+  { src: "/image/afrathread-teal-kaftan.webp", price: "₦65,000" },
   { src: "/image/afrathread-grey-agbada.webp", price: "₦135,000" },
-  { src: "/image/bespoke-kaftan-milk-1.png", price: "₦52,000" },
+  { src: "/image/afrathread-striped-kaftan.webp", price: "₦68,000" },
 ];
 
 export function CapacityScene() {

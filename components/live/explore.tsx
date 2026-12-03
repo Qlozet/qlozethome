@@ -15,8 +15,8 @@ import { PhoneFrame, useStepLoop } from "./kit";
 const P = {
   greyAgbada: "/image/afrathread-grey-agbada.webp",
   blackAgbada: "/image/afrathread-black-agbada.webp",
-  tealKaftan: "/image/bantublue-teal-kaftan.webp",
-  stripedKaftan: "/image/bantublue-striped-kaftan.webp",
+  tealKaftan: "/image/afrathread-teal-kaftan.webp",
+  stripedKaftan: "/image/afrathread-striped-kaftan.webp",
   redGown: "/image/himba-red-gown.webp",
   corsetGown: "/image/himba-corset-gown.webp",
   ankara: "/image/mojacloth-ankara.webp",
