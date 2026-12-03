@@ -80,14 +80,15 @@ export function StorefrontScene() {
               ))}
             </div>
           </div>
-          <div className="flex flex-col gap-2 bg-white px-3.5 pt-3">
+          {/* Like the shop: the whole store page takes the store colour. */}
+          <div className="flex flex-col gap-2 px-3.5 pb-4 pt-3" style={{ background: BB.blue, color: BB.ink }}>
             <span className="font-display text-[13px] font-semibold">Products</span>
-            <span className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 font-ui text-[9.5px] transition-colors ${step === 2 ? "border-brand-darker text-[#111]" : "border-black/10 text-[#3A3A3A]/55"}`}>
+            <span className={`flex items-center gap-1.5 rounded-full border bg-white/40 px-2.5 py-1.5 font-ui text-[9.5px] transition-colors ${step === 2 ? "border-black/40 text-[#111]" : "border-black/10 text-[#373125]/60"}`}>
               <Search className="h-3 w-3" />{step === 2 ? "kaftan" : "Search BantuBlue..."}
             </span>
             <div className="flex gap-1">
               {["Sort by", "On sale", "Price", "In-stock"].map((f) => (
-                <span key={f} className="rounded-full border border-black/10 px-2 py-0.5 font-ui text-[8.5px] text-[#3A3A3A]/75">{f}</span>
+                <span key={f} className="rounded-full border border-black/10 bg-white/30 px-2 py-0.5 font-ui text-[8.5px] text-[#373125]/80">{f}</span>
               ))}
             </div>
             <div className="grid grid-cols-2 gap-1.5">
@@ -96,7 +97,7 @@ export function StorefrontScene() {
                   <motion.span key={p.src} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-col gap-0.5">
                     <Tile src={p.src} className="aspect-[3/4]" />
                     <span className="font-ui text-[9px] font-semibold">{p.price}</span>
-                    <span className="font-ui text-[8.5px] text-[#3A3A3A]/60">{p.name}</span>
+                    <span className="font-ui text-[8.5px] text-[#373125]/70">{p.name}</span>
                   </motion.span>
                 ))}
               </AnimatePresence>
