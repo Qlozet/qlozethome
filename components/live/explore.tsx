@@ -6,7 +6,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
-import { Check, Heart, Search } from "lucide-react";
+import { Check, Heart, Menu, Search } from "lucide-react";
 import type { ReactNode } from "react";
 import { PhoneFrame, useStepLoop } from "./kit";
 
@@ -199,49 +199,77 @@ export function YourEditScene() {
 
 // ─── A store page ────────────────────────────────────────────────────────
 
-// House of Himba's pieces: occasion gowns first. The two on sale come first.
-const HIMBA = [P.redGown, "/image/bespoke-outfit-1.webp", P.corsetGown, "/image/custom-outfit-1.png"];
+// House of Himba's store page, like the other example stores: its cover,
+// logo and colour (a soft pink with the logo's plum ink) run the whole page.
+const HB = {
+  pink: "#ebb7cb",
+  ink: "#632438",
+  cover: "/image/himba-cover.jpg",
+  wordmark: "/image/himba-wordmark.png",
+};
+const HIMBA = [
+  { src: P.redGown, name: "Rose mermaid gown", price: "₦185,000", was: "₦220,000" },
+  { src: "/image/himba-set-wine.webp", name: "Fan sleeve wrap set", price: "₦85,000", was: "₦98,000" },
+  { src: P.corsetGown, name: "One-shoulder corset gown", price: "₦165,000" },
+  { src: "/image/himba-plum-suit.webp", name: "Plum trouser suit", price: "₦120,000" },
+];
 
 export function StoreScene() {
-  // 0 the store · 1 following · 2 filtered to On sale
-  const { ref, step } = useStepLoop([2000, 1800, 3000], 1);
-  const items = step === 2 ? [HIMBA[0], HIMBA[1]] : HIMBA;
+  // 0 the top of the store · 1 following · 2 scrolled, filtered to On sale
+  const { ref, step } = useStepLoop([2000, 1800, 3200], 1);
+  const items = step === 2 ? HIMBA.filter((p) => p.was) : HIMBA;
   return (
     <div ref={ref}>
-      <PhoneFrame label="A store page on Qlozet, House of Himba: the store's rating and reviews, a Follow button, collections, filters and its products.">
-        <div className="flex h-full flex-col gap-2.5 px-3.5 pb-4 pt-11">
-          <div className="flex items-center gap-2.5">
-            <Logo src={SHOPS[0].logo} className="h-11 w-11" />
-            <span className="flex flex-1 flex-col">
-              <span className="whitespace-nowrap font-display text-[12px] font-semibold">{SHOPS[0].name}</span>
-              <span className="font-ui text-[9.5px] text-[#3A3A3A]/65">4.8 ★ 23 Reviews</span>
+      <PhoneFrame label="House of Himba's store page on Qlozet: its cover, logo and colours, a Follow button, rating, collections and filters, then its products, with On sale showing the discounted pieces.">
+        <motion.div animate={{ y: step === 2 ? -150 : 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          className="flex min-h-[760px] flex-col" style={{ background: HB.pink, color: HB.ink }}>
+          <div className="relative h-[220px] w-full">
+            <Image src={HB.cover} alt="" fill className="object-cover" sizes="290px" />
+            <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, transparent 40%, ${HB.pink})` }} />
+            <span className="absolute left-3 top-10 flex items-center gap-1.5 rounded-full bg-white/90 py-1 pl-1 pr-2">
+              <span className="relative h-5 w-5 overflow-hidden rounded-full"><Image src={SHOPS[0].logo} alt="" fill sizes="20px" /></span>
+              <Menu className="h-3 w-3" />
             </span>
-            <span className={`rounded-full px-2.5 py-1 font-display text-[8px] font-bold tracking-[0.12em] transition-colors ${step >= 1 ? "bg-brand-darker text-white" : "border border-brand-darker/30 text-brand-darker"}`}>
+            <span className={`absolute right-3 top-10 rounded-full px-2.5 py-1 font-display text-[8px] font-bold tracking-[0.12em] transition-colors ${step >= 1 ? "bg-white" : "text-white"}`}
+              style={step >= 1 ? { color: HB.ink } : { background: HB.ink }}>
               {step >= 1 ? "FOLLOWING" : "FOLLOW"}
             </span>
+            <span className="absolute bottom-11 left-0 right-0 flex justify-center">
+              <Image src={HB.wordmark} alt="House of Himba" width={130} height={69} className="h-14 w-auto" />
+            </span>
+            <span className="absolute bottom-4 left-0 right-0 text-center font-ui text-[10px]">4.8 ★ 23 Reviews</span>
           </div>
-          <div className="flex gap-1">
-            {["All", "Gowns", "Dresses", "Sets"].map((c, i) => (
-              <span key={c} className={`rounded-full px-2 py-0.5 font-ui text-[9px] ${i === 0 ? "bg-brand-darker text-white" : "bg-brand-light text-[#3A3A3A]/75"}`}>{c}</span>
+          <div className="flex flex-wrap gap-1 px-3.5 pb-3 pt-1">
+            <span className="rounded-full bg-[#b42318] px-2 py-0.5 font-ui text-[9px] font-semibold text-white">2 Deals</span>
+            {["Shop all", "Gowns", "Sets", "Suits"].map((c) => (
+              <span key={c} className="rounded-full bg-white/50 px-2 py-0.5 font-ui text-[9px]">{c}</span>
             ))}
           </div>
-          <div className="flex gap-1">
-            {["Sort by", "On sale", "Price", "In-stock"].map((f) => (
-              <span key={f} className={`rounded-full border px-2 py-0.5 font-ui text-[9px] transition-colors ${f === "On sale" && step === 2 ? "border-brand-darker bg-brand-light font-semibold" : "border-black/10 text-[#3A3A3A]/75"}`}>{f}</span>
-            ))}
-          </div>
-          <div className="grid grid-cols-2 gap-1.5">
-            <AnimatePresence initial={false}>
-              {items.map((src, i) => (
-                <motion.span key={src} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-col gap-0.5">
-                  <Tile src={src} className="aspect-[3/4]">
-                    {step === 2 && <span className="absolute left-1 top-1 rounded-full bg-[#b42318] px-1 font-ui text-[7px] font-bold text-white">{i === 0 ? "16% off" : "10% off"}</span>}
-                  </Tile>
-                </motion.span>
+          <div className="flex flex-1 flex-col gap-2 px-3.5 pb-4 pt-1">
+            <span className="font-display text-[13px] font-semibold">Products</span>
+            <div className="flex gap-1">
+              {["Sort by", "On sale", "Price", "In-stock"].map((f) => (
+                <span key={f} className={`rounded-full border px-2 py-0.5 font-ui text-[8.5px] transition-colors ${f === "On sale" && step === 2 ? "border-black/40 bg-white font-semibold" : "border-black/10 bg-white/30"}`}>{f}</span>
               ))}
-            </AnimatePresence>
+            </div>
+            <div className="grid grid-cols-2 gap-1.5">
+              <AnimatePresence initial={false}>
+                {items.map((p) => (
+                  <motion.span key={p.src} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-col gap-0.5">
+                    <Tile src={p.src} className="aspect-[3/4]">
+                      {step === 2 && p.was && <span className="absolute left-1 top-1 rounded-full bg-[#b42318] px-1 font-ui text-[7px] font-bold text-white">Sale</span>}
+                    </Tile>
+                    <span className="flex items-baseline gap-1">
+                      <span className="font-ui text-[9px] font-semibold">{p.price}</span>
+                      {step === 2 && p.was && <span className="font-ui text-[8px] line-through opacity-60">{p.was}</span>}
+                    </span>
+                    <span className="truncate font-ui text-[8.5px] opacity-75">{p.name}</span>
+                  </motion.span>
+                ))}
+              </AnimatePresence>
+            </div>
           </div>
-        </div>
+        </motion.div>
       </PhoneFrame>
     </div>
   );
