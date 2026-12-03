@@ -8,6 +8,11 @@
       "href": "/vendor/waitlist"
     }
   },
+  "showcase": {
+    "badge": "Example stores",
+    "title": "Every store looks like its brand",
+    "description": "Your cover, your logo, your colours, all the way down the page. These four are examples, built the way your store will be."
+  },
   "profile": {
     "badge": "Make it yours",
     "title": "Set it up from your console",
