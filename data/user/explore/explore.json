@@ -31,9 +31,9 @@
   "ask": {
     "badge": "AI stylist",
     "title": "A stylist that knows your body",
-    "description": "Tell it the occasion, the weather or your budget. It answers with real pieces from Qlozet stores that suit your shape and your measurements, and says why it picked them.",
+    "description": "Tell it the occasion, the weather or your budget. It answers with real pieces from Qlozet stores that suit your shape and your measurements, says why it picked them, and shows the stores behind them.",
     "points": [
-      "Real pieces you can buy, not just advice",
+      "Real pieces you can buy, and the stores that make them",
       "Uses your measurements, body type and wishlist",
       "Pick up where you left off in past conversations"
     ]
