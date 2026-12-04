@@ -53,17 +53,19 @@ export function HeroSection({ data }: HeroSectionProps) {
         initial={{ scale: 1.06 }}
         animate={{ scale: 1 }}
         transition={{ duration: 2, ease: [0.22, 1, 0.36, 1] as any }}
-        className="absolute inset-0"
+        className="absolute inset-0 lg:left-auto lg:w-[44%]"
       >
+        {/* A portrait photo: full-bleed on phones, the right side on wide
+            screens. Cropped from the bottom: the clothes matter more than faces. */}
         <Image
           src={data.image.src}
           alt={data.image.alt}
           fill
-          className="object-cover object-top grayscale-[0.1] brightness-[0.6]"
+          className="object-cover object-[60%_80%] brightness-[0.62] lg:object-[50%_88%] lg:brightness-[0.95]"
           priority
-          sizes="100vw"
+          sizes="(min-width: 1024px) 44vw, 100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent lg:from-black lg:via-transparent lg:to-transparent" />
       </motion.div>
 
       {/* Content Layer - Unified Absolute Layout */}

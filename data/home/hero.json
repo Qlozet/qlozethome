@@ -11,8 +11,9 @@
     "down": "Scroll down"
   },
   "image": {
-    "src": "/image/heroimage.png",
-    "alt": "Stylish woman showcasing Qlozet fashion"
+    "src": "/image/hero-stripes.jpg",
+    "alt": "A man and a woman in matching striped two-piece outfits",
+    "previous": "/image/heroimage.png"
   },
   "eyebrow": "Made to measure · Ready to wear",
   "secondaryAction": {
