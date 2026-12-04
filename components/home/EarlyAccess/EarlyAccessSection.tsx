@@ -16,10 +16,10 @@ export function EarlyAccessSection({ data }: EarlyAccessSectionProps) {
             {/* Image Column */}
             <div className="relative h-[400px] overflow-hidden rounded-3xl bg-[#F0F0F0] lg:h-[600px]">
               <Image
-                src="/image/ladycard.png"
-                alt="Fashion model"
+                src="/image/early-access-aso-oke.webp"
+                alt="A loose striped aso-oke kaftan in green, gold and navy"
                 fill
-                className="object-cover transition-transform duration-1000 hover:scale-105"
+                className="object-cover object-top transition-transform duration-1000 hover:scale-105"
                 sizes="(min-width: 1024px) 45vw, 100vw"
                 priority
               />
