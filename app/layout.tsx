@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Sora } from "next/font/google";
 import "./globals.css";
 import { RefCapture } from "@/components/common/RefCapture";
+import { HashOnLoad } from "@/components/common/HashOnLoad";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -27,9 +28,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="overflow-x-hidden scroll-smooth">
+    <html lang="en" className="overflow-x-hidden scroll-smooth" data-scroll-behavior="smooth">
       <body className={`${inter.variable} ${sora.variable} antialiased font-ui bg-background text-foreground`}>
         <RefCapture />
+        <HashOnLoad />
         {children}
       </body>
     </html>
