@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/works", destination: "/vendor#how-it-works", permanent: true },
       { source: "/whatwedo", destination: "/about", permanent: true },
+      { source: "/clothinggenerator", destination: "/bespokeorders", permanent: true },
     ];
   },
   async rewrites() {

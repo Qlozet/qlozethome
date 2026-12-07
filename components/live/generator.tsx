@@ -1,6 +1,6 @@
 "use client";
 
-// Live illustrations for the vendor "Clothing generator" page, in the vendor
+// Live illustrations for the vendor "Bespoke orders" page, in the vendor
 // console's own words: the Quote Requests list, the design detail ("What to
 // make"), a request's status from New request to Accepted, and the one AI
 // tool vendors use themselves: generating images for their style library.

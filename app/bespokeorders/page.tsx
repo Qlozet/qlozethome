@@ -9,9 +9,9 @@ import navbarData from "@/data/global/navbar.json";
 import footerData from "@/data/global/footer.json";
 import faqData from "@/data/home/faq.json";
 import ctaData from "@/data/vendor/vendorlanding/cta.json";
-import page from "@/data/vendor/vendordropdown/clothinggenerator/page.json";
+import page from "@/data/vendor/vendordropdown/bespokeorders/page.json";
 
-export default function ClothingGeneratorPage() {
+export default function BespokeOrdersPage() {
   return (
     <div className="min-h-screen bg-white">
       <Header data={navbarData} />

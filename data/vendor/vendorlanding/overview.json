@@ -31,10 +31,10 @@
         "href": "/shipsmarter"
       },
       {
-        "title": "Quote requests",
+        "title": "Bespoke orders",
         "text": "Customers design outfits in the studio and send them to you to price.",
         "chip": "Submit quote",
-        "href": "/clothinggenerator"
+        "href": "/bespokeorders"
       },
       {
         "title": "Chat with customers",
