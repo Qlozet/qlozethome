@@ -64,12 +64,16 @@ export function FabricProductScene() {
     <div ref={ref}>
       <Card title="Ankara wax print · Mojacloth"
         label="A fabric product page: buy it as full 6-yard pieces or by the yard, with the price worked out as you change the amount.">
-        <div className="grid grid-cols-[0.75fr_1fr] gap-4">
-          <div className="flex flex-col gap-2">
-            <Swatch src="/image/mojacloth-ankara.webp" className="aspect-[3/4]" />
-            <span className="font-ui text-[9.5px] text-[#3A3A3A]/60">Colours in this print</span>
-            <span className="flex gap-1">
-              {["#c2410c", "#1e3a8a", "#ca8a04", "#14532d"].map((c) => <span key={c} className="h-4 w-4 rounded-full ring-1 ring-black/10" style={{ background: c }} />)}
+        {/* Phones: swatch and colours in a row on top, controls full width
+            below. From sm up: swatch column beside the controls. */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,0.75fr)_minmax(0,1fr)]">
+          <div className="flex items-center gap-3 sm:flex-col sm:items-stretch sm:gap-2">
+            <Swatch src="/image/mojacloth-ankara.webp" className="aspect-square w-20 shrink-0 sm:aspect-[3/4] sm:w-auto" />
+            <span className="flex flex-col gap-2">
+              <span className="font-ui text-[9.5px] text-[#3A3A3A]/60">Colours in this print</span>
+              <span className="flex gap-1">
+                {["#c2410c", "#1e3a8a", "#ca8a04", "#14532d"].map((c) => <span key={c} className="h-4 w-4 rounded-full ring-1 ring-black/10" style={{ background: c }} />)}
+              </span>
             </span>
           </div>
           <div className="flex min-w-0 flex-col gap-2.5">
