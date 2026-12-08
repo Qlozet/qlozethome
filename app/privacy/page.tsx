@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -7,11 +7,11 @@ import { SHOP_URL } from "@/lib/links";
 import navbarData from "@/data/global/navbar.json";
 import footerData from "@/data/global/footer.json";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | Qlozet",
-  description:
-    "How Qlozet collects, uses, stores and protects your data, including your body measurements.",
-};
+export const metadata = pageMeta(
+  "/privacy",
+  "Privacy Policy",
+  "How Qlozet collects, uses, stores and protects your data, including your body measurements.",
+);
 
 // The canonical privacy policy. Linked from the shop, the vendor console,
 // app-store listings and the waitlist. Content reflects what the platform

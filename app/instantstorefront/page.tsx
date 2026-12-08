@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FAQSection } from "@/components/home/FAQ";
@@ -11,6 +12,12 @@ import navbarData from "@/data/global/navbar.json";
 import footerData from "@/data/global/footer.json";
 import faqData from "@/data/home/faq.json";
 import page from "@/data/vendor/vendordropdown/instantstorefront/instantstorefront.json";
+
+export const metadata = pageMeta(
+  "/instantstorefront",
+  "Your Own Online Store",
+  "Every Qlozet vendor gets a store page shoppers can browse, follow and buy from, with your cover photo, logo, colours and pieces. No website to build.",
+);
 
 export default function InstantStorefrontPage() {
   return (

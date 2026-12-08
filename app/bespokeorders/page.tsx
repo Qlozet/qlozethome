@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FAQSection } from "@/components/home/FAQ";
@@ -10,6 +11,12 @@ import footerData from "@/data/global/footer.json";
 import faqData from "@/data/home/faq.json";
 import ctaData from "@/data/vendor/vendorlanding/cta.json";
 import page from "@/data/vendor/vendordropdown/bespokeorders/page.json";
+
+export const metadata = pageMeta(
+  "/bespokeorders",
+  "Bespoke Orders for Tailors",
+  "Customers design outfits in the Qlozet studio and send them to tailors they choose. Each one reaches you as a quote request, ready to price.",
+);
 
 export default function BespokeOrdersPage() {
   return (

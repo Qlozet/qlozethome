@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FAQSection } from "@/components/home/FAQ";
@@ -9,6 +10,12 @@ import navbarData from "@/data/global/navbar.json";
 import footerData from "@/data/global/footer.json";
 import faqData from "@/data/home/faq.json";
 import page from "@/data/user/userdropdown/ordering-and-delivery/ordering-and-delivery.json";
+
+export const metadata = pageMeta(
+  "/ordering-and-delivery",
+  "Ordering and Delivery",
+  "See each courier's price and arrival dates at checkout, pay by card, bank transfer, USSD or your Qlozet wallet, and follow your order to your door.",
+);
 
 export default function OrderingAndDeliveryPage() {
   return (

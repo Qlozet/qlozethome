@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FAQSection } from "@/components/home/FAQ";
@@ -10,6 +11,12 @@ import footerData from "@/data/global/footer.json";
 import faqData from "@/data/home/faq.json";
 import ctaData from "@/data/vendor/vendorlanding/cta.json";
 import page from "@/data/vendor/vendordropdown/chatwithcustomers/page.json";
+
+export const metadata = pageMeta(
+  "/chatwithcustomers",
+  "Chat with Customers",
+  "Every bespoke order on Qlozet has its own chat, so questions about fit, fabric and finishing get answered in one place, on the order.",
+);
 
 export default function ChatWithCustomersPage() {
   return (

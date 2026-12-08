@@ -1,4 +1,5 @@
 // Trigger Vercel deployment
+import type { Metadata } from "next";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { DownloadSection } from "@/components/home/Download";
@@ -22,6 +23,10 @@ import partnersData from "@/data/home/partners.json";
 import processData from "@/data/home/process.json";
 import whyData from "@/data/home/why.json";
 import vendorWorksData from "@/data/home/vendor-works.json";
+
+// The home page keeps the layout's default title and share text; this just
+// marks it as the canonical address.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (

@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FAQSection } from "@/components/home/FAQ";
@@ -9,6 +10,12 @@ import navbarData from "@/data/global/navbar.json";
 import footerData from "@/data/global/footer.json";
 import faqData from "@/data/home/faq.json";
 import page from "@/data/vendor/vendorlanding/overview.json";
+
+export const metadata = pageMeta(
+  "/vendor",
+  "For Tailors, Designers and Fabric Sellers",
+  "A store page, orders, shipping labels and payouts in one console, built for tailors, designers and fabric sellers. Free to join, 10% only when you sell.",
+);
 
 export default function VendorPage() {
   return (

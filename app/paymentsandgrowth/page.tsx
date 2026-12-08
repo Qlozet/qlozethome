@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FAQSection } from "@/components/home/FAQ";
@@ -9,6 +10,12 @@ import navbarData from "@/data/global/navbar.json";
 import footerData from "@/data/global/footer.json";
 import faqData from "@/data/home/faq.json";
 import page from "@/data/vendor/growth/growth.json";
+
+export const metadata = pageMeta(
+  "/paymentsandgrowth",
+  "Vendor Payouts",
+  "Every payment reaches your Qlozet wallet 14 days after the customer pays, and Next payouts shows what is on the way and when.",
+);
 
 export default function PaymentsAndGrowthPage() {
   return (

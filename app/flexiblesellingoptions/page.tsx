@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FAQSection } from "@/components/home/FAQ";
@@ -10,6 +11,12 @@ import navbarData from "@/data/global/navbar.json";
 import footerData from "@/data/global/footer.json";
 import faqData from "@/data/home/faq.json";
 import page from "@/data/vendor/vendordropdown/flexibleselling/page.json";
+
+export const metadata = pageMeta(
+  "/flexiblesellingoptions",
+  "Sell Ready-to-Wear and Made-to-Order",
+  "List pieces you already have, or offer clothes you make to order with the styles and fabrics shoppers choose. A checklist shows what each listing needs.",
+);
 
 export default function FlexibleSellingOptionsPage() {
   return (

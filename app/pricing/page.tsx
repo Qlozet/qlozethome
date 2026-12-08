@@ -1,9 +1,16 @@
+import { pageMeta } from "@/lib/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PricingSection } from "@/components/pricing";
 import navbarData from "@/data/global/navbar.json";
 import footerData from "@/data/global/footer.json";
 import pricingData from "@/data/pricing/pricing.json";
+
+export const metadata = pageMeta(
+  "/pricing",
+  "Pricing for Vendors",
+  "Free to join Qlozet. Pay a 10% commission only when you make a sale, with no monthly or listing fees and payouts on a fixed schedule.",
+);
 
 export default function PricingPage() {
   return (

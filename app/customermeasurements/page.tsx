@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FAQSection } from "@/components/home/FAQ";
@@ -9,6 +10,12 @@ import navbarData from "@/data/global/navbar.json";
 import footerData from "@/data/global/footer.json";
 import faqData from "@/data/home/faq.json";
 import page from "@/data/vendor/vendordropdown/customermeasurements/data.json";
+
+export const metadata = pageMeta(
+  "/customermeasurements",
+  "Customer Measurements for Tailors",
+  "Made-to-measure and bespoke orders on Qlozet arrive with the customer's measurements, locked at order time, so every order is ready to cut.",
+);
 
 export default function CustomerMeasurementsPage() {
   return (

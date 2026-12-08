@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CustomerWaitlistForm } from "@/components/user/Waitlist/CustomerWaitlistForm";
@@ -6,6 +7,12 @@ import navbarData from "@/data/global/navbar.json";
 import footerData from "@/data/global/footer.json";
 
 // Random comment for testing git flow
+export const metadata = pageMeta(
+  "/waitlist",
+  "Join the Waitlist",
+  "Join the Qlozet waitlist for early access to clothes made to your measurements by independent tailors and designers.",
+);
+
 export default function CustomerWaitlistPage() {
   return (
     <div className="min-h-screen bg-white text-[#111111] selection:bg-brand-darker selection:text-white">

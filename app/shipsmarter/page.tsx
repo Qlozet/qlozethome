@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FAQSection } from "@/components/home/FAQ";
@@ -9,6 +10,12 @@ import navbarData from "@/data/global/navbar.json";
 import footerData from "@/data/global/footer.json";
 import faqData from "@/data/home/faq.json";
 import page from "@/data/vendor/vendordropdown/shipsmarter/page.json";
+
+export const metadata = pageMeta(
+  "/shipsmarter",
+  "Shipping Labels and Courier Pickup",
+  "Confirm an order and Qlozet books the courier your customer chose, gives you a label to print and sends the courier to collect from your address.",
+);
 
 export default function ShipSmarterPage() {
   return (

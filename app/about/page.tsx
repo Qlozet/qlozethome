@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { AboutHero } from "@/components/about/AboutHero";
@@ -9,6 +10,12 @@ import Link from "next/link";
 import navbarData from "@/data/global/navbar.json";
 import footerData from "@/data/global/footer.json";
 import aboutData from "@/data/about/about.json";
+
+export const metadata = pageMeta(
+  "/about",
+  "About Us",
+  "Qlozet is a fashion marketplace where you get clothes made to your measurements, or buy ready to wear, from independent tailors, designers and fabric sellers.",
+);
 
 export default function AboutPage() {
   return (

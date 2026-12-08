@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FAQSection } from "@/components/home/FAQ";
@@ -9,6 +10,12 @@ import navbarData from "@/data/global/navbar.json";
 import footerData from "@/data/global/footer.json";
 import faqData from "@/data/home/faq.json";
 import page from "@/data/user/userdropdown/fabric/fabric.json";
+
+export const metadata = pageMeta(
+  "/fabric",
+  "Buy Fabric by the Yard or Piece",
+  "Buy fabric from independent sellers on Qlozet as full pieces or cut by the yard, with the price worked out as you pick how much you need.",
+);
 
 export default function FabricPage() {
   return (

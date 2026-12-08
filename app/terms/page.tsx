@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -7,11 +7,11 @@ import { SHOP_URL } from "@/lib/links";
 import navbarData from "@/data/global/navbar.json";
 import footerData from "@/data/global/footer.json";
 
-export const metadata: Metadata = {
-  title: "Terms of Service | Qlozet",
-  description:
-    "The terms that govern buying, selling and creating bespoke fashion on Qlozet.",
-};
+export const metadata = pageMeta(
+  "/terms",
+  "Terms of Service",
+  "The terms that govern buying, selling and creating bespoke fashion on Qlozet.",
+);
 
 // Canonical terms of service. Like /privacy, every revision is a git
 // commit; that history is the version record.

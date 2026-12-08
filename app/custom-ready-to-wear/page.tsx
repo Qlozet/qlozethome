@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FAQSection } from "@/components/home/FAQ";
@@ -9,6 +10,12 @@ import navbarData from "@/data/global/navbar.json";
 import footerData from "@/data/global/footer.json";
 import faqData from "@/data/home/faq.json";
 import page from "@/data/user/userdropdown/custom-ready-to-wear/custom-ready-to-wear.json";
+
+export const metadata = pageMeta(
+  "/custom-ready-to-wear",
+  "Ready to Wear or Made for You",
+  "Shop ready-to-wear from independent designers and tailors with your size suggested from your measurements, or customize a piece and have it made to fit.",
+);
 
 export default function CustomReadyToWearPage() {
   return (

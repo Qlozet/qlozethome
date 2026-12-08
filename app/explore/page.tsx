@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FAQSection } from "@/components/home/FAQ";
@@ -9,6 +10,12 @@ import navbarData from "@/data/global/navbar.json";
 import footerData from "@/data/global/footer.json";
 import faqData from "@/data/home/faq.json";
 import page from "@/data/user/explore/explore.json";
+
+export const metadata = pageMeta(
+  "/explore",
+  "Discover Designers",
+  "Find independent designers and tailors on Qlozet: top shops, picks chosen for you and the deals vendors are running.",
+);
 
 export default function ExplorePage() {
   return (
