@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { HELP_URL } from "@/lib/links";
 
 type PricingData = typeof import("@/data/pricing/pricing.json");
 
@@ -78,7 +79,7 @@ export function PricingSection({ data }: PricingSectionProps) {
               <p className="font-ui text-sm leading-relaxed text-white/60">{note.text}</p>
               {"cta" in note && note.cta && (
                 <a
-                  href={note.cta.href}
+                  href={note.cta.href === "HELP_URL" ? HELP_URL : note.cta.href}
                   className="mt-2 flex w-fit items-center justify-center rounded-full bg-white px-8 py-4 text-xs font-bold uppercase tracking-[0.3em] text-brand-button shadow-2xl transition-all hover:scale-105 hover:bg-brand-light active:scale-[0.98]"
                 >
                   {note.cta.label}

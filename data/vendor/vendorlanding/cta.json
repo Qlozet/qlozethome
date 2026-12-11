@@ -7,8 +7,8 @@
     "href": "/vendor/signup"
   },
   "secondaryAction": {
-    "label": "START SHOPPING",
-    "href": "/shop"
+    "label": "SEE PRICING",
+    "href": "/pricing"
   },
   "image": {
     "src": "/image/seun.png",
