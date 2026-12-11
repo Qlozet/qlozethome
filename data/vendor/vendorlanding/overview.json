@@ -4,8 +4,8 @@
     "title": "Your fashion business, run from one place.",
     "description": "A store page, orders, shipping labels and payouts in one console, built for tailors, designers and fabric sellers. Free to join. You pay 10% only when you sell.",
     "cta": {
-      "label": "Join the waitlist",
-      "href": "/vendor/waitlist"
+      "label": "Open your store",
+      "href": "/vendor/signup"
     }
   },
   "features": {
@@ -132,10 +132,10 @@
   },
   "closing": {
     "title": "Your store is waiting.",
-    "description": "Join the waitlist and we'll let you know as soon as your place opens.",
+    "description": "Set it up in minutes. Free to join, and you pay 10% only when you sell.",
     "cta": {
-      "label": "Join the waitlist",
-      "href": "/vendor/waitlist"
+      "label": "Open your store",
+      "href": "/vendor/signup"
     },
     "secondary": {
       "label": "See pricing",

@@ -4,8 +4,8 @@
     "title": "Know how your store is doing, at a glance.",
     "description": "Your dashboard shows orders, earnings and returns for the period you pick, compared with the one before. Ask the Business Assistant anything else.",
     "cta": {
-      "label": "Join the waitlist",
-      "href": "/vendor/waitlist"
+      "label": "Open your store",
+      "href": "/vendor/signup"
     }
   },
   "assistant": {
@@ -62,8 +62,8 @@
     "title": "Turn Data Into Growth",
     "description": "Your numbers, your customers and an assistant that knows your store. Spend less time guessing.",
     "cta": {
-      "label": "Join the waitlist",
-      "href": "/vendor/waitlist"
+      "label": "Open your store",
+      "href": "/vendor/signup"
     }
   }
 }

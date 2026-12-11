@@ -4,8 +4,8 @@
     "title": "Confirm it, print the label, hand it over.",
     "description": "When an order comes in, confirm it and tap Fulfill Order. Qlozet books the courier your customer chose and gives you a label to print. The courier collects from your address.",
     "cta": {
-      "label": "Join the waitlist",
-      "href": "/vendor/waitlist"
+      "label": "Open your store",
+      "href": "/vendor/signup"
     }
   },
   "quotes": {
@@ -42,8 +42,8 @@
     "title": "Spend your time on the making.",
     "description": "Labels, couriers and customer updates are handled. You confirm, print and pack.",
     "primaryAction": {
-      "label": "Join the waitlist",
-      "href": "/vendor/waitlist"
+      "label": "Open your store",
+      "href": "/vendor/signup"
     }
   }
 }

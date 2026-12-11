@@ -4,8 +4,8 @@
     "title": "Sell what's ready. Make what's asked for.",
     "description": "List pieces you already have, or offer clothes you make to order with the styles and fabrics shoppers choose. A checklist shows what each listing still needs before it goes live.",
     "cta": {
-      "label": "Join the waitlist",
-      "href": "/vendor/waitlist"
+      "label": "Open your store",
+      "href": "/vendor/signup"
     }
   },
   "styles": {
@@ -62,8 +62,8 @@
     "title": "Your Business. Your Rules. Your Growth.",
     "description": "Ready-to-wear, made to order, fabric and accessories, all from one store.",
     "primaryAction": {
-      "label": "Join the waitlist",
-      "href": "/vendor/waitlist"
+      "label": "Open your store",
+      "href": "/vendor/signup"
     }
   }
 }

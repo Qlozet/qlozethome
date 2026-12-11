@@ -4,8 +4,8 @@
     "title": "Every order arrives ready to cut.",
     "description": "Made-to-measure and bespoke orders come with the customer's measurements, locked at order time, along with the set they used and how it was taken. Their contact details stay private; on bespoke orders you talk in the order's chat.",
     "cta": {
-      "label": "Join the waitlist",
-      "href": "/vendor/waitlist"
+      "label": "Open your store",
+      "href": "/vendor/signup"
     }
   },
   "needs": {
@@ -50,10 +50,10 @@
   },
   "conversion": {
     "title": "Make it right the first time.",
-    "description": "Join the vendor waitlist and get orders that arrive with everything you need to cut.",
+    "description": "Open your store and get orders that arrive with everything you need to cut.",
     "primaryAction": {
-      "label": "Join the waitlist",
-      "href": "/vendor/waitlist"
+      "label": "Open your store",
+      "href": "/vendor/signup"
     },
     "image": {
       "src": "/image/man-measurement-pose.png",

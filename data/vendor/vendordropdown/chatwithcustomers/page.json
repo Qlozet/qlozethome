@@ -4,8 +4,8 @@
     "title": "Talk to the customer while you make it.",
     "description": "Every bespoke order has its own chat, so questions about fit, fabric and finishing get answered in one place, on the order.",
     "cta": {
-      "label": "Join the waitlist",
-      "href": "/vendor/waitlist"
+      "label": "Open your store",
+      "href": "/vendor/signup"
     }
   },
   "customer": {

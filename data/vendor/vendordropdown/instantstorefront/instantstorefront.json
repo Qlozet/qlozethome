@@ -4,8 +4,8 @@
     "title": "Your own store on Qlozet, ready when you are.",
     "description": "Every vendor gets a store page shoppers can browse, follow and buy from: your cover photo, your logo, your colours and all your pieces. No website to build.",
     "cta": {
-      "label": "Join the waitlist",
-      "href": "/vendor/waitlist"
+      "label": "Open your store",
+      "href": "/vendor/signup"
     }
   },
   "showcase": {
@@ -57,8 +57,8 @@
     "title": "Your Store. Your Brand. Your Future.",
     "description": "Qlozet gives you a store page, payments and delivery from day one. Start building your brand today.",
     "cta": {
-      "label": "Join the waitlist",
-      "href": "/vendor/waitlist"
+      "label": "Open your store",
+      "href": "/vendor/signup"
     }
   }
 }

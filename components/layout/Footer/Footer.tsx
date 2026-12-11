@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HELP_URL } from "@/lib/links";
+import { FooterCta } from "./FooterCta";
 
 type FooterData = typeof import("@/data/global/footer.json");
 
@@ -31,12 +32,7 @@ export function Footer({ data }: FooterProps) {
                 <h4 className="font-display text-sm font-medium uppercase tracking-[0.2em] text-white/90">
                   Stay Ahead
                 </h4>
-                <Link
-                  href="/waitlist"
-                  className="w-fit rounded-full bg-white px-8 py-4 font-ui text-xs font-semibold uppercase tracking-widest text-brand-darker transition-all hover:bg-brand-light active:scale-[0.98]"
-                >
-                  Join the waitlist
-                </Link>
+                <FooterCta />
               </div>
             </div>
 

@@ -4,8 +4,8 @@
     "title": "AI-designed outfits, sent to you to quote.",
     "description": "Customers design outfits in the Qlozet studio and send them to tailors they choose. Each one reaches you as a quote request, ready to price.",
     "cta": {
-      "label": "Join the waitlist",
-      "href": "/vendor/waitlist"
+      "label": "Open your store",
+      "href": "/vendor/signup"
     }
   },
   "detail": {

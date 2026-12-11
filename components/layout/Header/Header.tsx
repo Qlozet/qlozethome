@@ -1,5 +1,6 @@
 "use client";
 
+import { isVendorPath, VENDOR_SIGNUP_PATH } from "@/lib/vendor-pages";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
@@ -19,17 +20,7 @@ export function Header({ data }: HeaderProps) {
   const isCustomizePage = pathname?.includes("/waitlist") || pathname?.includes("/measurement") || pathname?.includes("/designyouroutfit") || pathname?.includes("/explore") || pathname?.includes("/flexiblesellingoptions") || pathname?.includes("/instantstorefront") || pathname?.includes("/shipsmarter") || pathname?.includes("/bespokeorders") || pathname?.includes("/chatwithcustomers") || pathname?.includes("/ordering-and-delivery") || pathname?.includes("/custom-ready-to-wear") || pathname?.includes("/fabric") || pathname?.includes("/customermeasurements") || pathname?.includes("/paymentsandgrowth") || pathname?.includes("/marketintelligence");
 
   // Determine if we are on a vendor-related page (where pricing should be visible)
-  const isVendorPage = pathname?.includes("/vendor") || 
-                       pathname?.includes("/flexiblesellingoptions") || 
-                       pathname?.includes("/instantstorefront") || 
-                       pathname?.includes("/shipsmarter") || 
-                       pathname?.includes("/bespokeorders") || 
-                       pathname?.includes("/chatwithcustomers") || 
-
-                       pathname?.includes("/customermeasurements") ||
-                       pathname?.includes("/paymentsandgrowth") ||
-                       pathname?.includes("/marketintelligence") ||
-                       pathname?.includes("/pricing");
+  const isVendorPage = isVendorPath(pathname);
 
   // Filter out PRICING for customer pages, and always hide WHAT WE DO
   const filteredLinks = (isVendorPage 
@@ -37,7 +28,9 @@ export function Header({ data }: HeaderProps) {
     : data.links.filter(link => link.label !== "PRICING")
   ).filter(link => link.label !== "WHAT WE DO");
 
-  const ctaHref = isVendorPage ? "/vendor/waitlist" : data.cta.href;
+  // Stores can sign up now; shoppers are still on the waitlist.
+  const ctaHref = isVendorPage ? VENDOR_SIGNUP_PATH : data.cta.href;
+  const ctaLabel = isVendorPage ? "Open your store" : data.cta.label;
 
   useEffect(() => {
     if (mobileMenuOpen) {
@@ -327,7 +320,7 @@ export function Header({ data }: HeaderProps) {
             href={ctaHref}
             className={`rounded-full px-8 py-3.5 shadow-2xl transition-all duration-500 hover:scale-105 active:scale-95 ${navTheme.btnPrimary}`}
           >
-            {data.cta.label}
+            {ctaLabel}
           </Link>
         </div>
 
@@ -469,7 +462,7 @@ export function Header({ data }: HeaderProps) {
                     onClick={() => setMobileMenuOpen(false)}
                     className={`rounded-full px-6 py-4 text-center font-display text-[10px] font-bold uppercase tracking-[0.3em] transition-all duration-300 shadow-xl active:scale-95 ${navTheme.mobileBtnPri}`}
                   >
-                    {data.cta.label}
+                    {ctaLabel}
                   </Link>
                 </div>
               </nav>

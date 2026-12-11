@@ -4,8 +4,8 @@
     "title": "Get paid on a schedule you can plan around.",
     "description": "Every payment reaches your wallet balance 14 days after the customer pays. Next payouts shows what's on the way and when, so there's no guessing.",
     "cta": {
-      "label": "Join the waitlist",
-      "href": "/vendor/waitlist"
+      "label": "Open your store",
+      "href": "/vendor/signup"
     }
   },
   "breakdown": {
@@ -40,10 +40,10 @@
   },
   "closing": {
     "title": "Get paid. Plan ahead.",
-    "description": "Join the vendor waitlist and sell with payouts you can count on.",
+    "description": "Open your store and sell with payouts you can count on.",
     "primaryAction": {
-      "label": "Join the waitlist",
-      "href": "/vendor/waitlist"
+      "label": "Open your store",
+      "href": "/vendor/signup"
     }
   }
 }

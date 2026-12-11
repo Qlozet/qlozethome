@@ -17,6 +17,12 @@ const nextConfig: NextConfig = {
       { source: "/works", destination: "/vendor#how-it-works", permanent: true },
       { source: "/whatwedo", destination: "/about", permanent: true },
       { source: "/clothinggenerator", destination: "/bespokeorders", permanent: true },
+      // Every "Open your store" button: sign-up in the vendor app.
+      {
+        source: "/vendor/signup",
+        destination: `${process.env.NEXT_PUBLIC_VENDOR_URL ?? "https://vendor.qlozet.app"}/auth/sign-up`,
+        permanent: false,
+      },
     ];
   },
   async rewrites() {
