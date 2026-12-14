@@ -8,7 +8,7 @@ import { AskCustomer, NeedsCheck, OrderMeasurements, PreshipScene, QuoteForm } f
 
 import navbarData from "@/data/global/navbar.json";
 import footerData from "@/data/global/footer.json";
-import faqData from "@/data/home/faq.json";
+import faqData from "@/data/vendor/faq.json";
 import page from "@/data/vendor/vendordropdown/customermeasurements/data.json";
 
 export const metadata = pageMeta(

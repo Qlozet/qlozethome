@@ -56,7 +56,7 @@ export function FAQSection({ data, dark = false }: FAQSectionProps) {
                 {data.title}
               </motion.h2>
               <motion.p variants={itemVariants} className={`max-w-sm font-ui text-lg leading-relaxed ${dark ? 'text-white/50' : 'text-black/50'}`}>
-                Quick answers about measurements, delivery, bespoke orders and selling on Qlozet.
+                {data.description}
               </motion.p>
             </div>
             

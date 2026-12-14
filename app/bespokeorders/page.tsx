@@ -8,7 +8,7 @@ import { DesignDetailScene, QuoteRequestsScene, RequestStatusScene, StyleImageSc
 
 import navbarData from "@/data/global/navbar.json";
 import footerData from "@/data/global/footer.json";
-import faqData from "@/data/home/faq.json";
+import faqData from "@/data/vendor/faq.json";
 import ctaData from "@/data/vendor/vendorlanding/cta.json";
 import page from "@/data/vendor/vendordropdown/bespokeorders/page.json";
 

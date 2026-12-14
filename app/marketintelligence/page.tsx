@@ -9,7 +9,7 @@ import { TeamScene } from "@/components/live/more";
 
 import navbarData from "@/data/global/navbar.json";
 import footerData from "@/data/global/footer.json";
-import faqData from "@/data/home/faq.json";
+import faqData from "@/data/vendor/faq.json";
 import page from "@/data/vendor/vendordropdown/marketintelligence/page.json";
 
 export const metadata = pageMeta(

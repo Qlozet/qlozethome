@@ -1,0 +1,39 @@
+{
+  "id": "faq",
+  "title": "Questions from sellers",
+  "description": "Quick answers about fees, payouts, shipping and bespoke orders.",
+  "items": [
+    {
+      "question": "What does it cost to sell on Qlozet?",
+      "answer": "Nothing to join, no monthly fee and no listing fee. Qlozet takes 10% of each sale, itemised on every order, so you see what you earn before you ship."
+    },
+    {
+      "question": "When do I get paid?",
+      "answer": "14 days after the customer pays, whatever stage the order is at. Next payouts shows each payment and its date. Once it's available, withdraw to your verified bank account whenever you like, from ₦2,000."
+    },
+    {
+      "question": "How does payment work for bespoke orders?",
+      "answer": "In two parts. The customer pays 50% when they accept your quote, or the cost of the fabric if that's more. They pay the rest after you send photos of the finished piece, and you ship once it's paid. If they don't pay it within 14 days, the order closes and you keep the deposit."
+    },
+    {
+      "question": "How quickly do I need to confirm an order?",
+      "answer": "Within 24 hours of the customer paying. You get a reminder first. If you don't confirm or reject it in time, the order is cancelled and the customer is refunded."
+    },
+    {
+      "question": "What happens if I ship late?",
+      "answer": "Every order shows a ship-by date, worked out from the making time you set. Each day past it costs 5% of the items on the order, up to 25%, and that goes to the customer. If it's 7 days late and still hasn't shipped, the order is cancelled and refunded. The clock pauses while you wait for a bespoke balance."
+    },
+    {
+      "question": "Who pays for delivery?",
+      "answer": "The customer. They choose a courier and pay at checkout. You print the label and the courier collects from your address."
+    },
+    {
+      "question": "What if a customer cancels or wants to return something?",
+      "answer": "Once you've confirmed a made-to-measure or bespoke order, you keep 30% of it if they cancel. Ready-made items can be returned within 7 days of delivery. Pieces made to a customer's measurements can't be, but they can report a problem for up to 30 days, and you can answer before our team decides."
+    },
+    {
+      "question": "What do I need to open a store?",
+      "answer": "A registered business and a bank account for your payouts. You can set up your store and add your listings while we check your details. Shoppers see them once you're approved."
+    }
+  ]
+}
