@@ -13,10 +13,11 @@ import { useStepLoop } from "./kit";
 
 const IMG = {
   // One gown through the whole page, each version made from the one before.
-  // The first three are cut-outs, so they sit on PAPER.
+  // The first four are cut-outs, so they sit on PAPER.
   halter: "/image/himba-gown-halter.webp",
   puff: "/image/himba-gown-puff-sleeves.webp",
   slit: "/image/himba-gown-slit.webp",
+  back: "/image/himba-gown-back.webp",
   // Example photos of the finished gown.
   finished: "/image/himba-gown-finished.webp",
   closeup: "/image/himba-gown-closeup.webp",
@@ -143,10 +144,13 @@ const CHANGES = ["Add big puff sleeves", "Add a high slit"];
 const VERSIONS = [IMG.halter, IMG.puff, IMG.slit];
 
 export function RefineScene() {
-  // 0 the design, then for each change: typing it · refining · the new version
-  const { ref, step } = useStepLoop([1500, 2300, 1700, 2400, 1900, 1700, 3400], 6);
-  const round = step === 0 ? 0 : Math.ceil(step / 3); // which change we're on, 1 or 2
-  const phase = step === 0 ? "idle" : (["typing", "busy", "done"] as const)[(step - 1) % 3];
+  // 0 the design, then for each change: typing it · refining · the new version,
+  // then 7 drawing the back · 8 the back
+  const { ref, step } = useStepLoop([1500, 2300, 1700, 2400, 1900, 1700, 2200, 1900, 3400], 8);
+  const turning = step === 7;
+  const back = step === 8;
+  const round = step === 0 ? 0 : Math.min(2, Math.ceil(step / 3)); // which change we're on, 1 or 2
+  const phase = step === 0 ? "idle" : step > 6 ? "done" : (["typing", "busy", "done"] as const)[(step - 1) % 3];
   const text = round ? CHANGES[round - 1] : "";
   const [typedFor, setTypedFor] = useState({ round: 0, chars: 0 });
   useEffect(() => {
@@ -164,22 +168,24 @@ export function RefineScene() {
   const made = phase === "done" ? round : Math.max(0, round - 1);
   const versions = VERSIONS.slice(0, made + 1);
   const current = VERSIONS[made];
+  const onCanvas = back ? IMG.back : current;
+  const busy = phase === "busy" || turning;
 
   return (
     <div ref={ref}>
       <Card title="Dress" meta={<span className="font-ui text-[10px] text-[#3A3A3A]/60">Version {made + 1}</span>}
-        label="Refining a design: type 'Add big puff sleeves', then 'Add a high slit', and each change is added as a new version you can compare with the others.">
+        label="Refining a design: type 'Add big puff sleeves', then 'Add a high slit', and each change is added as a new version you can compare with the others. Then see the back of the gown.">
         <div className="flex flex-col gap-4 p-4 sm:p-5">
           <div className={`relative mx-auto aspect-[2/3] w-[62%] overflow-hidden rounded-xl ${PAPER}`}>
             <AnimatePresence mode="wait">
-              {phase === "busy" ? (
-                <motion.div key="busy" className="absolute inset-0 flex flex-col items-center justify-center gap-2" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+              {busy ? (
+                <motion.div key={turning ? "turning" : "busy"} className="absolute inset-0 flex flex-col items-center justify-center gap-2" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                   <motion.span className="h-7 w-7 rounded-full border-2 border-brand-darker/20 border-t-brand-darker" animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 0.9, ease: "linear" }} />
-                  <span className="font-ui text-[11px] text-brand-darker">Making the change…</span>
+                  <span className="font-ui text-[11px] text-brand-darker">{turning ? "Turning it round" : "Making the change…"}</span>
                 </motion.div>
               ) : (
-                <motion.div key={current} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
-                  <Image src={current} alt="" fill className="object-contain" sizes="280px" />
+                <motion.div key={onCanvas} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
+                  <Image src={onCanvas} alt="" fill className="object-contain" sizes="280px" />
                 </motion.div>
               )}
             </AnimatePresence>
@@ -196,6 +202,15 @@ export function RefineScene() {
                   </motion.span>
                 ))}
               </AnimatePresence>
+              {/* The same control as the studio's: "See the back", then Front / Back */}
+              {back ? (
+                <span className="ml-auto flex items-center gap-0.5 self-center rounded-xl bg-brand-light p-0.5 font-display text-[10px] font-bold">
+                  <span className="px-2.5 py-1.5 text-[#3A3A3A]/60">Front</span>
+                  <span className="rounded-[10px] bg-brand-darker px-2.5 py-1.5 text-white">Back</span>
+                </span>
+              ) : (
+                <span className={`ml-auto self-center rounded-xl px-3 py-2 font-display text-[10px] font-bold transition-colors duration-300 ${turning ? "bg-brand-darker text-white" : "bg-brand-light text-brand-darker"}`}>See the back</span>
+              )}
             </div>
           </div>
 
