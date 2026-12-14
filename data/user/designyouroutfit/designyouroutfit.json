@@ -13,8 +13,8 @@
     "title": "Change anything until it's right",
     "description": "Type what you'd change and the studio makes a new version. Every version is kept, so you can compare them and go back.",
     "points": [
-      "Refine with a few words, like \"longer sleeves\"",
-      "See the back of your design too",
+      "Refine with a few words, like \"add big puff sleeves\"",
+      "Keep refining as many times as you like",
       "Generating and refining use tokens"
     ]
   },
@@ -23,7 +23,7 @@
     "title": "Send it to up to five tailors",
     "description": "We suggest tailors who suit the design and say why. Each one replies with a price and a delivery time. You only pay when you accept one.",
     "points": [
-      "Tailors see the version on screen, front and back",
+      "Tailors see the version you chose, with your fabric",
       "Reasons shown for every suggestion",
       "Track every quote under My Designs"
     ]

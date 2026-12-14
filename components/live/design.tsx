@@ -12,11 +12,18 @@ import { useEffect, useState, type ReactNode } from "react";
 import { useStepLoop } from "./kit";
 
 const IMG = {
-  sleeveless: "/image/bespoke-kaftan-brown-1.png",
-  short: "/image/bespoke-kaftan-brown-4.png",
-  long: "/image/bespoke-kaftan-brown-2.png",
-  longSide: "/image/bespoke-kaftan-brown-3.png",
+  // One gown through the whole page, each version made from the one before.
+  // The first three are cut-outs, so they sit on PAPER.
+  halter: "/image/himba-gown-halter.webp",
+  puff: "/image/himba-gown-puff-sleeves.webp",
+  slit: "/image/himba-gown-slit.webp",
+  // Example photos of the finished gown.
+  finished: "/image/himba-gown-finished.webp",
+  closeup: "/image/himba-gown-closeup.webp",
 };
+
+/** The studio's light backdrop: the dark print needs it to stand out. */
+const PAPER = "bg-[#f3ebdf]";
 
 function Card({ title, meta, children, label }: { title: string; meta?: ReactNode; children: ReactNode; label: string }) {
   return (
@@ -42,8 +49,8 @@ function Garment({ src, className = "" }: { src: string; className?: string }) {
 // ─── Hero: choose, generate, see it ──────────────────────────────────────
 
 const TABS = ["Style", "Fabric", "Finishing", "Fit", "Photo & notes"];
-const SLEEVES = ["Sleeveless", "Short", "Long"];
-const SWATCHES = ["/image/fabric-swatch-1.jpg", "/image/fabric-swatch-2.jpg", "/image/fabric-swatch-3.jpg"];
+const NECKLINES = ["Off-Shoulder", "Halter Neck", "High Neck"];
+const SWATCHES = ["/image/mojacloth-floral-print.webp", "/image/mojacloth-ankara.webp", "/image/mojacloth-aso-oke.webp"];
 const STAGES = ["Reading your choices", "Cutting the pattern", "Draping your fabric", "Adding the details", "Final stitches"];
 
 function GeneratingStages() {
@@ -54,25 +61,25 @@ function GeneratingStages() {
   }, []);
   return (
     <div className="flex h-full flex-col items-center justify-center gap-3 px-3 text-center">
-      <motion.span className="h-7 w-7 rounded-full border-2 border-white/30 border-t-white"
+      <motion.span className="h-7 w-7 rounded-full border-2 border-brand-darker/20 border-t-brand-darker"
         animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 0.9, ease: "linear" }} />
       <AnimatePresence mode="wait">
         <motion.span key={i} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-          className="font-ui text-[11px] font-medium text-white">{STAGES[i]}</motion.span>
+          className="font-ui text-[11px] font-medium text-brand-darker">{STAGES[i]}</motion.span>
       </AnimatePresence>
-      <span className="font-ui text-[9px] text-white/60">This can take a minute or two</span>
+      <span className="font-ui text-[9px] text-[#3A3A3A]/60">This can take a minute or two</span>
     </div>
   );
 }
 
 export function StudioScene() {
-  // 0 sleeves · 1 fabric · 2 generating · 3 the design
+  // 0 neckline · 1 fabric · 2 generating · 3 the design
   const { ref, step } = useStepLoop([2000, 1700, 3000, 3200], 3);
   const tab = step === 0 ? 0 : 1;
   return (
     <div ref={ref}>
-      <Card title="Studio · Kaftan" meta={<span className="font-ui text-[10px] text-[#3A3A3A]/60">Step {tab + 1} of 5</span>}
-        label="The Qlozet bespoke studio: pick styles and a fabric, press Generate, and the AI draws your design.">
+      <Card title="Studio · Dress" meta={<span className="font-ui text-[10px] text-[#3A3A3A]/60">Step {tab + 1} of 5</span>}
+        label="The Qlozet bespoke studio: pick a halter neck and a teal floral fabric, press Generate, and the AI draws the gown in that print.">
         <div className="grid grid-cols-[1.1fr_1fr] gap-4 p-4 sm:p-5">
           <div className="flex min-w-0 flex-col gap-3">
             <div className="flex flex-wrap gap-1">
@@ -83,9 +90,9 @@ export function StudioScene() {
             <AnimatePresence mode="wait">
               {tab === 0 ? (
                 <motion.div key="style" initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -8 }} className="flex flex-col gap-2">
-                  <span className="font-display text-[11px] font-semibold">Sleeves</span>
-                  {SLEEVES.map((s) => (
-                    <span key={s} className={`rounded-xl border px-3 py-2 font-ui text-[11px] transition-all duration-300 ${s === "Short" ? "border-brand-darker bg-brand-light font-semibold" : "border-black/10"}`}>{s}</span>
+                  <span className="font-display text-[11px] font-semibold">Neckline</span>
+                  {NECKLINES.map((s) => (
+                    <span key={s} className={`rounded-xl border px-3 py-2 font-ui text-[11px] transition-all duration-300 ${s === "Halter Neck" ? "border-brand-darker bg-brand-light font-semibold" : "border-black/10"}`}>{s}</span>
                   ))}
                 </motion.div>
               ) : (
@@ -98,7 +105,7 @@ export function StudioScene() {
                       </span>
                     ))}
                   </div>
-                  <span className="font-ui text-[10px] text-[#3A3A3A]/60">Cashmere wool, chocolate</span>
+                  <span className="font-ui text-[10px] text-[#3A3A3A]/60">Floral print cotton, teal</span>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -107,7 +114,7 @@ export function StudioScene() {
             </span>
           </div>
 
-          <div className="relative aspect-[2/3] overflow-hidden rounded-xl bg-[#3a2a1f]">
+          <div className={`relative aspect-[2/3] overflow-hidden rounded-xl ${PAPER}`}>
             <AnimatePresence mode="wait">
               {step === 2 ? (
                 <motion.div key="gen" className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
@@ -115,11 +122,11 @@ export function StudioScene() {
                 </motion.div>
               ) : step === 3 ? (
                 <motion.div key="img" className="absolute inset-0" initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6 }}>
-                  <Image src={IMG.short} alt="" fill className="object-cover" sizes="240px" />
+                  <Image src={IMG.halter} alt="" fill className="object-contain" sizes="240px" />
                 </motion.div>
               ) : (
                 <motion.div key="empty" className="absolute inset-0 flex items-center justify-center p-4 text-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                  <span className="font-ui text-[10px] text-white/50">Your design appears here</span>
+                  <span className="font-ui text-[10px] text-[#3A3A3A]/50">Your design appears here</span>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -132,39 +139,47 @@ export function StudioScene() {
 
 // ─── Refine: every change is a new version ───────────────────────────────
 
+const CHANGES = ["Add big puff sleeves", "Add a high slit"];
+const VERSIONS = [IMG.halter, IMG.puff, IMG.slit];
+
 export function RefineScene() {
-  // 0 the design · 1 typing a change · 2 refining · 3 the new version
-  const { ref, step } = useStepLoop([1500, 1800, 1900, 3200], 3);
-  const typed = "Longer sleeves";
-  const [chars, setChars] = useState(step >= 1 ? typed.length : 0);
+  // 0 the design, then for each change: typing it · refining · the new version
+  const { ref, step } = useStepLoop([1500, 2300, 1700, 2400, 1900, 1700, 3400], 6);
+  const round = step === 0 ? 0 : Math.ceil(step / 3); // which change we're on, 1 or 2
+  const phase = step === 0 ? "idle" : (["typing", "busy", "done"] as const)[(step - 1) % 3];
+  const text = round ? CHANGES[round - 1] : "";
+  const [typedFor, setTypedFor] = useState({ round: 0, chars: 0 });
   useEffect(() => {
-    if (step === 0) setChars(0);
-    if (step !== 1) {
-      if (step > 1) setChars(typed.length);
-      return;
-    }
-    setChars(0);
-    const id = setInterval(() => setChars((c) => Math.min(c + 1, typed.length)), 90);
-    return () => clearInterval(id);
-  }, [step]);
-  const versions = step === 3 ? [IMG.sleeveless, IMG.short, IMG.long] : [IMG.sleeveless, IMG.short];
-  const current = step === 3 ? IMG.long : IMG.short;
+    if (phase !== "typing") return;
+    const id = setInterval(
+      () => setTypedFor((t) => (t.round === round ? { round, chars: t.chars + 1 } : { round, chars: 1 })),
+      75,
+    );
+    return () => {
+      clearInterval(id);
+      setTypedFor({ round: 0, chars: 0 });
+    };
+  }, [phase, round]);
+  const shown = phase === "typing" ? (typedFor.round === round ? text.slice(0, typedFor.chars) : "") : text;
+  const made = phase === "done" ? round : Math.max(0, round - 1);
+  const versions = VERSIONS.slice(0, made + 1);
+  const current = VERSIONS[made];
 
   return (
     <div ref={ref}>
-      <Card title="Kaftan" meta={<span className="rounded-full bg-brand-light px-2.5 py-1 font-ui text-[10px] text-[#3A3A3A]/70">See the back</span>}
-        label="Refining a design: type a change such as 'Longer sleeves', press Refine, and it's added as a new version you can compare with the others.">
+      <Card title="Dress" meta={<span className="font-ui text-[10px] text-[#3A3A3A]/60">Version {made + 1}</span>}
+        label="Refining a design: type 'Add big puff sleeves', then 'Add a high slit', and each change is added as a new version you can compare with the others.">
         <div className="flex flex-col gap-4 p-4 sm:p-5">
-          <div className="relative mx-auto aspect-[2/3] w-[62%] overflow-hidden rounded-xl bg-[#3a2a1f]">
+          <div className={`relative mx-auto aspect-[2/3] w-[62%] overflow-hidden rounded-xl ${PAPER}`}>
             <AnimatePresence mode="wait">
-              {step === 2 ? (
+              {phase === "busy" ? (
                 <motion.div key="busy" className="absolute inset-0 flex flex-col items-center justify-center gap-2" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                  <motion.span className="h-7 w-7 rounded-full border-2 border-white/30 border-t-white" animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 0.9, ease: "linear" }} />
-                  <span className="font-ui text-[11px] text-white">Making the change…</span>
+                  <motion.span className="h-7 w-7 rounded-full border-2 border-brand-darker/20 border-t-brand-darker" animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 0.9, ease: "linear" }} />
+                  <span className="font-ui text-[11px] text-brand-darker">Making the change…</span>
                 </motion.div>
               ) : (
                 <motion.div key={current} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
-                  <Image src={current} alt="" fill className="object-cover" sizes="280px" />
+                  <Image src={current} alt="" fill className="object-contain" sizes="280px" />
                 </motion.div>
               )}
             </AnimatePresence>
@@ -176,8 +191,8 @@ export function RefineScene() {
               <AnimatePresence initial={false}>
                 {versions.map((v) => (
                   <motion.span key={v} layout initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
-                    className={`relative h-14 w-10 overflow-hidden rounded-lg border-2 ${v === current && step !== 2 ? "border-brand-darker" : "border-transparent"}`}>
-                    <Image src={v} alt="" fill className="object-cover" sizes="40px" />
+                    className={`relative h-14 w-10 overflow-hidden rounded-lg border-2 ${PAPER} ${v === current && phase !== "busy" ? "border-brand-darker" : "border-transparent"}`}>
+                    <Image src={v} alt="" fill className="object-contain" sizes="40px" />
                   </motion.span>
                 ))}
               </AnimatePresence>
@@ -185,11 +200,11 @@ export function RefineScene() {
           </div>
 
           <div className="flex items-center gap-2 rounded-full border border-black/10 py-1.5 pl-4 pr-1.5">
-            <span className={`flex-1 truncate font-ui text-xs ${chars ? "text-[#111]" : "text-[#3A3A3A]/40"}`}>
-              {chars ? typed.slice(0, chars) : "Change something, e.g. longer sleeves"}
-              {step === 1 && <span className="ml-px inline-block h-3 w-px animate-pulse bg-[#111] align-middle" />}
+            <span className={`flex-1 truncate font-ui text-xs ${shown ? "text-[#111]" : "text-[#3A3A3A]/40"}`}>
+              {shown || "Change something, e.g. longer sleeves"}
+              {phase === "typing" && <span className="ml-px inline-block h-3 w-px animate-pulse bg-[#111] align-middle" />}
             </span>
-            <span className={`rounded-full px-4 py-2 font-display text-[10px] font-bold uppercase tracking-[0.2em] text-white transition-colors ${step >= 1 ? "bg-brand-button" : "bg-brand-button/30"}`}>Refine</span>
+            <span className={`rounded-full px-4 py-2 font-display text-[10px] font-bold uppercase tracking-[0.2em] text-white transition-colors ${round ? "bg-brand-button" : "bg-brand-button/30"}`}>Refine</span>
           </div>
         </div>
       </Card>
@@ -200,8 +215,8 @@ export function RefineScene() {
 // ─── Send it to tailors ──────────────────────────────────────────────────
 
 const TAILORS = [
-  { name: "AfraThread", city: "Lagos", reasons: ["Verified by Qlozet", "4.8 ★ from 23 reviews"] },
-  { name: "House of Himba", city: "Abuja", reasons: ["Takes bespoke work", "31 orders delivered"] },
+  { name: "House of Himba", city: "Abuja", reasons: ["Verified by Qlozet", "4.8 ★ from 23 reviews"] },
+  { name: "AfraThread", city: "Lagos", reasons: ["Takes bespoke work", "31 orders delivered"] },
   { name: "BantuBlue", city: "Lekki, Lagos", reasons: ["Supplies your fabric, no transfer cost"] },
 ];
 
@@ -218,6 +233,15 @@ export function RequestQuotesScene() {
           <p className="font-ui text-xs leading-relaxed text-[#3A3A3A]/75">
             Pick up to 5 tailors to send this design to. Each replies with a price and a delivery time. You only pay when you accept one.
           </p>
+          <span className="flex items-center gap-3 rounded-2xl bg-brand-light/60 p-2.5">
+            <span className={`relative h-14 w-10 shrink-0 overflow-hidden rounded-lg ${PAPER}`}>
+              <Image src={IMG.slit} alt="" fill className="object-contain" sizes="40px" />
+            </span>
+            <span className="flex flex-col">
+              <span className="font-display text-xs font-semibold">Floral gown</span>
+              <span className="font-ui text-[10px] text-[#3A3A3A]/60">Version 3 · the one tailors will make</span>
+            </span>
+          </span>
           <span className="font-display text-[9px] font-bold uppercase tracking-[0.25em] text-[#3A3A3A]/50">Best matches for this design</span>
           {TAILORS.map((t, i) => {
             const on = i < ticked;
@@ -264,8 +288,8 @@ export function RequestQuotesScene() {
 // ─── Pick a quote, pay the deposit ───────────────────────────────────────
 
 const QUOTES = [
-  { name: "AfraThread", total: 90000, fabric: 20000, days: 14 },
-  { name: "House of Himba", total: 84000, fabric: 18000, days: 18 },
+  { name: "House of Himba", total: 180000, fabric: 45000, days: 21 },
+  { name: "BantuBlue", total: 172000, fabric: 45000, days: 28 },
 ];
 
 export function QuotesScene() {
@@ -273,8 +297,8 @@ export function QuotesScene() {
   const { ref, step } = useStepLoop([2200, 3000, 2800], 1);
   return (
     <div ref={ref}>
-      <Card title="Quotes" meta={<span className="font-ui text-[10px] text-[#3A3A3A]/60">Kaftan · choose the tailor you like</span>}
-        label="Comparing tailors' quotes for a kaftan and accepting one: ₦49,000 now, a 50% deposit plus ₦4,000 delivery, and ₦45,000 when the outfit is ready and you've seen the photos.">
+      <Card title="Quotes" meta={<span className="font-ui text-[10px] text-[#3A3A3A]/60">Gown · choose the tailor you like</span>}
+        label="Comparing tailors' quotes for a gown and accepting one: ₦94,000 now, a 50% deposit plus ₦4,000 delivery, and ₦90,000 when the outfit is ready and you've seen the photos.">
         <div className="relative flex flex-col gap-3 p-4 sm:p-5">
           {QUOTES.map((q, i) => {
             const chosen = step >= 1 && i === 0;
@@ -294,11 +318,11 @@ export function QuotesScene() {
                   {chosen && (
                     <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
                       <p className="border-t border-black/5 pt-3 font-ui text-[11px] leading-relaxed text-[#3A3A3A]/85">
-                        <span className="font-semibold text-[#111]">₦49,000 now</span> (50% deposit + ₦4,000 delivery). ₦45,000 when your outfit is ready and you&apos;ve seen the photos.
+                        <span className="font-semibold text-[#111]">₦94,000 now</span> (50% deposit + ₦4,000 delivery). ₦90,000 when your outfit is ready and you&apos;ve seen the photos.
                       </p>
                       <div className="mt-3 grid grid-cols-2 gap-2">
-                        <span className="rounded-full bg-brand-button py-2.5 text-center font-display text-[9px] font-bold uppercase tracking-[0.15em] text-white">Pay ₦49,000 from wallet</span>
-                        <span className="rounded-full border border-brand-darker/20 py-2.5 text-center font-display text-[9px] font-bold uppercase tracking-[0.15em] text-brand-darker">Pay with card</span>
+                        <span className="flex items-center justify-center px-2 rounded-full bg-brand-button py-2.5 text-center font-display text-[9px] font-bold uppercase tracking-[0.15em] text-white">Pay ₦94,000 from wallet</span>
+                        <span className="flex items-center justify-center px-2 rounded-full border border-brand-darker/20 py-2.5 text-center font-display text-[9px] font-bold uppercase tracking-[0.15em] text-brand-darker">Pay with card</span>
                       </div>
                     </motion.div>
                   )}
@@ -312,7 +336,7 @@ export function QuotesScene() {
                 initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                 <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#2f7a4b] text-white"><Check className="h-6 w-6" strokeWidth={3} /></span>
                 <span className="font-display text-lg font-semibold">Order confirmed</span>
-                <span className="max-w-[260px] font-ui text-xs text-[#3A3A3A]/70">AfraThread is making your kaftan.</span>
+                <span className="max-w-[260px] font-ui text-xs text-[#3A3A3A]/70">House of Himba is making your gown.</span>
               </motion.div>
             )}
           </AnimatePresence>
@@ -329,29 +353,30 @@ export function FinishedScene() {
   const { ref, step } = useStepLoop([2600, 1200, 2800], 0);
   return (
     <div ref={ref}>
-      <Card title="Order #QL-2051 · Kaftan" meta={<span className="rounded-full bg-[#fdf3e3] px-2.5 py-1 font-ui text-[10px] font-semibold text-[#7a4a0c]">Pre-ship approval</span>}
+      <Card title="Order #QL-2063 · Gown" meta={<span className="rounded-full bg-[#fdf3e3] px-2.5 py-1 font-ui text-[10px] font-semibold text-[#7a4a0c]">Pre-ship approval</span>}
         label="Your tailor sends photos of the finished outfit. You pay the balance to approve it and the tailor ships it, or ask them to adjust something.">
         <div className="flex flex-col gap-4 p-4 sm:p-5">
           <p className="font-ui text-xs leading-relaxed text-[#3A3A3A]/80">
-            Your outfit is finished! Check the photos below. Pay the ₦45,000 balance to approve it and the tailor ships it, or tell them what to adjust.
+            Your outfit is finished! Check the photos below. Pay the ₦90,000 balance to approve it and the tailor ships it, or tell them what to adjust.
           </p>
           <div className="grid grid-cols-2 gap-2">
-            {[IMG.long, IMG.longSide].map((src, i) => (
+            {[IMG.finished, IMG.closeup].map((src, i) => (
               <motion.div key={src} initial={false} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.15 }}>
-                <Garment src={src} className="aspect-[3/4]" />
+                <Garment src={src} className="aspect-[2/3]" />
               </motion.div>
             ))}
           </div>
+          <span className="-mt-2 font-ui text-[10px] text-[#3A3A3A]/55">Example photos</span>
           <AnimatePresence mode="wait">
             {step === 2 ? (
               <motion.div key="paid" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                 className="flex items-center gap-2 rounded-xl bg-[#ecf7ef] px-4 py-3 font-ui text-xs text-[#1f5c36]">
-                <Check className="h-4 w-4" strokeWidth={3} /> Balance paid. AfraThread is shipping your kaftan.
+                <Check className="h-4 w-4" strokeWidth={3} /> Balance paid. House of Himba is shipping your gown.
               </motion.div>
             ) : (
               <motion.div key="buttons" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="grid grid-cols-[1.4fr_1fr] gap-2">
-                <span className={`rounded-full py-3 text-center font-display text-[10px] font-bold uppercase tracking-[0.15em] text-white transition-colors ${step === 1 ? "bg-brand" : "bg-brand-button"}`}>Approve &amp; pay ₦45,000</span>
-                <span className="rounded-full border border-brand-darker/20 py-3 text-center font-display text-[10px] font-bold uppercase tracking-[0.15em] text-brand-darker">Request changes</span>
+                <span className={`flex items-center justify-center px-2 rounded-full py-3 text-center font-display text-[10px] font-bold uppercase tracking-[0.15em] text-white transition-colors ${step === 1 ? "bg-brand" : "bg-brand-button"}`}>Approve &amp; pay ₦90,000</span>
+                <span className="flex items-center justify-center px-2 rounded-full border border-brand-darker/20 py-3 text-center font-display text-[10px] font-bold uppercase tracking-[0.15em] text-brand-darker">Request changes</span>
               </motion.div>
             )}
           </AnimatePresence>
