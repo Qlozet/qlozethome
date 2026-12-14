@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { MoveRight, Palette } from "lucide-react";
+import { MoveRight } from "lucide-react";
 
 /**
  * ClosingCTA: Final atelier piece for the Design Your Outfit overhaul.
@@ -33,25 +33,12 @@ export function ClosingCTA({ data }: ClosingCTAProps) {
           <div className="relative order-2 lg:order-1 lg:w-1/2">
             <div className="relative aspect-square w-full max-w-lg mx-auto rounded-[5rem] bg-zinc-50 border border-black/5 shadow-2xl overflow-hidden group">
               <Image
-                src={"/image/bespoke-outfit-2.png"}
+                src={data.image.src}
                 alt={data.image.alt}
                 fill
-                className="object-cover grayscale hover:grayscale-0 transition-all duration-1000 group-hover:scale-105"
+                sizes="(min-width: 1024px) 512px, 100vw"
+                className="object-cover object-top transition-transform duration-1000 group-hover:scale-105"
               />
-
-              {/* Technical Annotation */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                className="absolute -right-8 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-2 rounded-2xl bg-white p-6 shadow-2xl border border-black/5 hidden xl:flex"
-              >
-                <div className="flex items-center gap-2">
-                  <Palette className="h-4 w-4 text-black/20" />
-                  <span className="font-display text-[8px] font-bold uppercase tracking-widest text-black/40">Atelier Signed</span>
-                </div>
-                <div className="h-px w-24 bg-black/5" />
-                <span className="font-display text-xs font-bold text-black uppercase tracking-[0.2em]">Quality Verified</span>
-              </motion.div>
             </div>
           </div>
 
