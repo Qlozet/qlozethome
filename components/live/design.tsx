@@ -13,7 +13,7 @@ import { useStepLoop } from "./kit";
 
 const IMG = {
   // One gown through the whole page, each version made from the one before.
-  // The first four are cut-outs, so they sit on PAPER.
+  // The first four are cut-outs, so they sit on the studio's dots.
   halter: "/image/himba-gown-halter.webp",
   puff: "/image/himba-gown-puff-sleeves.webp",
   slit: "/image/himba-gown-slit.webp",
@@ -23,8 +23,11 @@ const IMG = {
   closeup: "/image/himba-gown-closeup.webp",
 };
 
-/** The studio's light backdrop: the dark print needs it to stand out. */
-const PAPER = "bg-[#f3ebdf]";
+/** The studio's canvas: white with soft grey dots, edge to edge. The design
+ *  floats on it with no frame, as it does in the shop. */
+const DOTS = "bg-white bg-[radial-gradient(rgba(0,0,0,0.08)_1.5px,transparent_1.5px)] bg-[length:24px_24px]";
+/** Small pictures of a design: too small for dots. */
+const THUMB = "bg-[#f7f6f5]";
 
 function Card({ title, meta, children, label }: { title: string; meta?: ReactNode; children: ReactNode; label: string }) {
   return (
@@ -81,11 +84,11 @@ export function StudioScene() {
     <div ref={ref}>
       <Card title="Studio · Dress" meta={<span className="font-ui text-[10px] text-[#3A3A3A]/60">Step {tab + 1} of 5</span>}
         label="The Qlozet bespoke studio: pick a halter neck and a teal floral fabric, press Generate, and the AI draws the gown in that print.">
-        <div className="grid grid-cols-[1.1fr_1fr] gap-4 p-4 sm:p-5">
+        <div className={`grid grid-cols-[1.1fr_1fr] gap-4 p-4 sm:p-5 ${DOTS}`}>
           <div className="flex min-w-0 flex-col gap-3">
             <div className="flex flex-wrap gap-1">
               {TABS.map((t, i) => (
-                <span key={t} className={`rounded-full px-2 py-1 font-display text-[8px] font-bold uppercase tracking-[0.12em] transition-colors duration-300 ${i === tab ? "bg-brand-darker text-white" : "bg-brand-light text-[#3A3A3A]/60"}`}>{t}</span>
+                <span key={t} className={`rounded-full px-2 py-1 font-display text-[8px] font-bold uppercase tracking-[0.12em] transition-colors duration-300 ${i === tab ? "bg-brand-darker text-white" : "bg-[#f0efed] text-[#3A3A3A]/70"}`}>{t}</span>
               ))}
             </div>
             <AnimatePresence mode="wait">
@@ -93,7 +96,7 @@ export function StudioScene() {
                 <motion.div key="style" initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -8 }} className="flex flex-col gap-2">
                   <span className="font-display text-[11px] font-semibold">Neckline</span>
                   {NECKLINES.map((s) => (
-                    <span key={s} className={`rounded-xl border px-3 py-2 font-ui text-[11px] transition-all duration-300 ${s === "Halter Neck" ? "border-brand-darker bg-brand-light font-semibold" : "border-black/10"}`}>{s}</span>
+                    <span key={s} className={`rounded-xl border px-3 py-2 font-ui text-[11px] transition-all duration-300 ${s === "Halter Neck" ? "border-brand-darker bg-brand-light font-semibold" : "border-black/10 bg-white"}`}>{s}</span>
                   ))}
                 </motion.div>
               ) : (
@@ -115,7 +118,7 @@ export function StudioScene() {
             </span>
           </div>
 
-          <div className={`relative aspect-[2/3] overflow-hidden rounded-xl ${PAPER}`}>
+          <div className="relative aspect-[2/3] min-w-0 overflow-hidden">
             <AnimatePresence mode="wait">
               {step === 2 ? (
                 <motion.div key="gen" className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
@@ -175,8 +178,8 @@ export function RefineScene() {
     <div ref={ref}>
       <Card title="Dress" meta={<span className="font-ui text-[10px] text-[#3A3A3A]/60">Version {made + 1}</span>}
         label="Refining a design: type 'Add big puff sleeves', then 'Add a high slit', and each change is added as a new version you can compare with the others. Then see the back of the gown.">
-        <div className="flex flex-col gap-4 p-4 sm:p-5">
-          <div className={`relative mx-auto aspect-[2/3] w-[62%] overflow-hidden rounded-xl ${PAPER}`}>
+        <div className={`flex flex-col gap-4 p-4 sm:p-5 ${DOTS}`}>
+          <div className="relative mx-auto aspect-[2/3] w-[62%]">
             <AnimatePresence mode="wait">
               {busy ? (
                 <motion.div key={turning ? "turning" : "busy"} className="absolute inset-0 flex flex-col items-center justify-center gap-2" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
@@ -197,7 +200,7 @@ export function RefineScene() {
               <AnimatePresence initial={false}>
                 {versions.map((v) => (
                   <motion.span key={v} layout initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
-                    className={`relative h-14 w-10 overflow-hidden rounded-lg border-2 ${PAPER} ${v === current && phase !== "busy" ? "border-brand-darker" : "border-transparent"}`}>
+                    className={`relative h-14 w-10 overflow-hidden rounded-lg border-2 ${THUMB} ${v === current && phase !== "busy" ? "border-brand-darker" : "border-black/5"}`}>
                     <Image src={v} alt="" fill className="object-contain" sizes="40px" />
                   </motion.span>
                 ))}
@@ -214,7 +217,7 @@ export function RefineScene() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 rounded-full border border-black/10 py-1.5 pl-4 pr-1.5">
+          <div className="flex items-center gap-2 rounded-full border border-black/10 bg-white py-1.5 pl-4 pr-1.5">
             <span className={`flex-1 truncate font-ui text-xs ${shown ? "text-[#111]" : "text-[#3A3A3A]/40"}`}>
               {shown || "Change something, e.g. longer sleeves"}
               {phase === "typing" && <span className="ml-px inline-block h-3 w-px animate-pulse bg-[#111] align-middle" />}
@@ -249,7 +252,7 @@ export function RequestQuotesScene() {
             Pick up to 5 tailors to send this design to. Each replies with a price and a delivery time. You only pay when you accept one.
           </p>
           <span className="flex items-center gap-3 rounded-2xl bg-brand-light/60 p-2.5">
-            <span className={`relative h-14 w-10 shrink-0 overflow-hidden rounded-lg ${PAPER}`}>
+            <span className={`relative h-14 w-10 shrink-0 overflow-hidden rounded-lg ${THUMB}`}>
               <Image src={IMG.slit} alt="" fill className="object-contain" sizes="40px" />
             </span>
             <span className="flex flex-col">
