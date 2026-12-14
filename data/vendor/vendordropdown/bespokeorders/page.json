@@ -11,11 +11,11 @@
   "detail": {
     "badge": "What to make",
     "title": "The whole design, spelled out",
-    "description": "Open a request to see the version to make, the style choices, the fabric and the customer's note. Other versions they liked are there for ideas.",
+    "description": "Open a request to see the version to make, the style choices, the fabric and the customer's note. If they made a back view, you get that too.",
     "points": [
-      "The exact version to make",
+      "The exact version to make, front and back",
       "Style choices listed one by one",
-      "Customer notes and reference images"
+      "Other versions they liked, for ideas"
     ]
   },
   "status": {
@@ -23,8 +23,8 @@
     "title": "Quote it, and win the order",
     "description": "Send your price and the days you need. When the customer accepts, they pay a deposit and the request becomes an order.",
     "points": [
+      "You set the price and the days you need",
       "Save a draft, send when ready",
-      "Your quote shown on the request",
       "A deposit paid when they choose you"
     ]
   },
